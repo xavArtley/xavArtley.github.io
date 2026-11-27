@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jour de la Semaine — Entraîneur Doomsday — Xavier Artusi</title>
+  <meta name="description" content="Entraînez-vous à calculer mentalement le jour de la semaine de n'importe quelle date avec l'algorithme Doomsday de John Conway (modes texte et audio, indices détaillés et statistiques).">
+  <script>(function(){var t=localStorage.getItem('site_theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);})();</script>
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-root="../.." data-page="weekday">
+  <div id="site-header"></div>
+
+  <main class="page-main container weekday-app">
+    <header class="app-hero">
+      <div class="app-hero-text">
+        <span class="app-eyebrow" data-i18n="eyebrow">Mini-jeu · Algorithme Doomsday</span>
+        <h1 data-i18n="title">Quel jour de la semaine ?</h1>
+        <p class="app-subtitle" data-i18n="subtitle">Calculez mentalement le jour d'une date aléatoire grâce à la méthode Doomsday de Conway, en mode texte ou audio.</p>
+      </div>
+
+      <div class="hero-controls">
+        <div class="lang-toggle" role="group" aria-label="Langue">
+          <button id="lang-fr" class="lang-btn active" data-lang="fr" type="button">FR</button>
+          <button id="lang-en" class="lang-btn" data-lang="en" type="button">EN</button>
+        </div>
+
+        <div class="view-tabs" role="tablist" aria-label="Vues">
+          <button id="tab-game" class="view-tab active" role="tab" aria-selected="true" aria-controls="panel-game" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span data-i18n="tabGame">Entraînement</span>
+          </button>
+          <button id="tab-stats" class="view-tab" role="tab" aria-selected="false" aria-controls="panel-stats" type="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            <span data-i18n="tabStats">Statistiques</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- GAME PANEL -->
+    <section id="panel-game" class="tab-panel active" role="tabpanel" aria-labelledby="tab-game">
+      <!-- Toolbar: Mode + Date Range -->
+      <div class="controls-bar">
+        <div class="control-group">
+          <span class="control-label" data-i18n="modeLabel">Mode</span>
+          <div class="segmented-pills" role="group" aria-label="Mode d'affichage">
+            <button class="seg-pill active" data-mode="text" type="button" data-i18n="modeText">Texte</button>
+            <button class="seg-pill" data-mode="audio" type="button" data-i18n="modeAudio">Audio</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <span class="control-label" data-i18n="rangeLabel">Plage</span>
+          <div class="segmented-pills" role="group" aria-label="Plage de dates">
+            <button class="seg-pill active" data-range="classic" type="button" data-i18n="rangeClassic">Classique (1600–2100)</button>
+            <button class="seg-pill" data-range="modern" type="button" data-i18n="rangeModern">Moderne (1900–2099)</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Prompt Card -->
+      <div class="trainer-card">
+        <div class="prompt-stage">
+          <!-- Text mode display -->
+          <div id="text-prompt" class="date-display-wrap">
+            <span class="prompt-caption" data-i18n="promptCaption">Quel jour tombe le…</span>
+            <p id="date-display" class="date-display">—</p>
+          </div>
+
+          <!-- Audio mode display -->
+          <div id="audio-prompt" class="audio-display-wrap" hidden>
+            <span class="prompt-caption" id="audio-status" data-i18n="audioReady">Écoutez la date puis choisissez le jour</span>
+            <div class="audio-actions">
+              <button id="replay-audio" class="btn-audio" type="button">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+                <span data-i18n="replayBtn">Réécouter</span>
+                <kbd>R</kbd>
+              </button>
+            </div>
+            <p id="audio-revealed-date" class="audio-revealed-date" hidden></p>
+          </div>
+        </div>
+
+        <!-- 7 Clickable Day Buttons -->
+        <div class="weekday-grid" id="weekday-grid" role="group" aria-label="Jours de la semaine">
+          <!-- Generated dynamically in JS for crisp i18n -->
+        </div>
+
+        <!-- Action Row -->
+        <div class="action-row">
+          <button id="btn-hints" class="btn-outline" type="button">
+            <span aria-hidden="true">💡</span>
+            <span data-i18n="hintsBtn">Indice Doomsday</span>
+            <kbd>H</kbd>
+          </button>
+
+          <button id="btn-new-date" class="btn-primary" type="button">
+            <span data-i18n="newDateBtn">Nouvelle date</span>
+            <span aria-hidden="true">→</span>
+            <kbd class="kbd-on-primary">Entrée</kbd>
+          </button>
+        </div>
+
+        <!-- Result Feedback Banner -->
+        <div id="result-banner" class="result-banner" role="status" aria-live="polite" hidden>
+          <span class="result-icon" id="result-icon" aria-hidden="true"></span>
+          <div class="result-text">
+            <strong id="result-headline"></strong>
+            <span id="result-detail"></span>
+          </div>
+        </div>
+
+        <!-- Shortcuts Help -->
+        <p class="shortcuts-strip" id="shortcuts-strip"></p>
+      </div>
+
+      <!-- 4-Step Doomsday Hints Panel -->
+      <div id="hints-view" class="hints-wrapper" hidden></div>
+    </section>
+
+    <!-- STATS PANEL -->
+    <section id="panel-stats" class="tab-panel" role="tabpanel" aria-labelledby="tab-stats" hidden>
+      <!-- 5 KPI Cards -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-label" data-i18n="kpiTotal">Total tentatives</span>
+          <strong class="kpi-val" id="kpi-total">0</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label" data-i18n="kpiAccuracy">Précision</span>
+          <strong class="kpi-val" id="kpi-accuracy">—</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label" data-i18n="kpiAvgTime">Temps moyen (justes)</span>
+          <strong class="kpi-val" id="kpi-avg-time">—</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label" data-i18n="kpiBestTime">Meilleur temps</span>
+          <strong class="kpi-val" id="kpi-best-time">—</strong>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-label" data-i18n="kpiBestStreak">Meilleure série</span>
+          <strong class="kpi-val" id="kpi-best-streak">0</strong>
+        </div>
+      </div>
+
+      <!-- Inline SVG Trend Chart -->
+      <div class="stats-card">
+        <div class="stats-card-header">
+          <div>
+            <h2 data-i18n="chartTitle">Évolution récente</h2>
+            <p class="section-desc" data-i18n="chartSubtitle">Temps de réponse (s) et précision glissante sur les 30 dernières tentatives.</p>
+          </div>
+          <div class="chart-legend" aria-hidden="true">
+            <span class="legend-item"><i class="dot dot-ok"></i><span data-i18n="legendOk">Juste</span></span>
+            <span class="legend-item"><i class="dot dot-err"></i><span data-i18n="legendErr">Erreur</span></span>
+            <span class="legend-item"><i class="line-swatch"></i><span data-i18n="legendAcc">Précision (%)</span></span>
+          </div>
+        </div>
+        <div id="chart-container" class="chart-container"></div>
+        <div id="chart-tooltip" class="chart-hover-bar" aria-live="polite"></div>
+      </div>
+
+      <!-- Filterable Attempts Table -->
+      <div class="stats-card">
+        <div class="stats-card-header">
+          <div>
+            <h2 data-i18n="historyTitle">Historique des tentatives</h2>
+            <p class="section-desc" id="history-count-label"></p>
+          </div>
+          <div class="segmented-pills" role="group" aria-label="Filtrer les tentatives">
+            <button class="filter-pill active" data-filter="all" type="button" data-i18n="filterAll">Toutes</button>
+            <button class="filter-pill" data-filter="correct" type="button" data-i18n="filterCorrect">Justes</button>
+            <button class="filter-pill" data-filter="wrong" type="button" data-i18n="filterWrong">Erreurs</button>
+          </div>
+        </div>
+
+        <div id="table-empty" class="empty-state" hidden data-i18n="noStats">Aucune tentative enregistrée pour le moment.</div>
+
+        <div id="table-wrap" class="table-scroll">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th data-i18n="colDate">Date</th>
+                <th data-i18n="colDay">Jour exact</th>
+                <th data-i18n="colResult">Résultat</th>
+                <th class="num" data-i18n="colTime">Temps</th>
+              </tr>
+            </thead>
+            <tbody id="stats-table-body"></tbody>
+          </table>
+        </div>
+        <div id="show-more-wrap" class="show-more-wrap" hidden>
+          <button id="btn-show-more" class="btn-outline" type="button"></button>
+        </div>
+      </div>
+
+      <!-- Danger Zone -->
+      <div class="danger-zone">
+        <div>
+          <h3 data-i18n="resetTitle">Réinitialiser les statistiques</h3>
+          <p data-i18n="resetDesc">Efface l'historique local (<code>weekdayGameStats</code>).</p>
+        </div>
+        <div class="reset-controls">
+          <button id="reset-trigger" class="btn-danger-outline" type="button" data-i18n="resetBtn">Effacer les statistiques</button>
+          <div id="reset-confirm-bar" class="confirm-bar" hidden>
+            <span data-i18n="resetConfirmPrompt">Confirmer ?</span>
+            <button id="reset-confirm" class="btn-danger" type="button" data-i18n="resetConfirmYes">Oui, effacer</button>
+            <button id="reset-cancel" class="btn-outline" type="button" data-i18n="resetConfirmNo">Annuler</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="weekday.js"></script>
+  <script type="module" src="../../assets/js/layout.js"></script>
+</body>
+</html>

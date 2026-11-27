@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Journal Nutritionnel &amp; Running — Xavier Artusi</title>
+    <meta name="description" content="Journal nutritionnel quotidien, suivi du poids, base d'aliments synchronisée et calculateur d'objectifs course à pied (charge, affûtage, surcharge glucidique).">
+    <script>(function(){var t=localStorage.getItem('site_theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);})();</script>
+    <link rel="stylesheet" href="../../assets/css/tokens.css">
+    <link rel="stylesheet" href="../../assets/css/base.css">
+    <link rel="stylesheet" href="../../assets/css/components.css">
+    <link rel="stylesheet" href="./nutrition.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body data-root="../.." data-page="nutrition">
+    <div id="site-header"></div>
+
+    <main class="page-main container nutri-app">
+        <!-- Page Header -->
+        <section class="nutri-hero">
+            <div class="nutri-hero-text">
+                <div class="nutri-eyebrow">
+                    <span class="badge badge-teal">Nutrition &amp; Course à pied</span>
+                    <span class="sync-pill" id="sync-status" title="Mode de stockage actif">
+                        <span class="sync-dot"></span>
+                        <span id="sync-status-label">Local</span>
+                    </span>
+                </div>
+                <h1 class="page-title">Journal Nutritionnel</h1>
+                <p class="page-subtitle">Suivi quotidien des macronutriments, du poids et des cibles d'entraînement (charge, affûtage, surcharge glucidique).</p>
+            </div>
+            <div class="nutri-hero-actions">
+                <button id="auth-btn" type="button" class="btn btn-primary">
+                    Connexion Google
+                </button>
+            </div>
+        </section>
+
+        <!-- Navigation Tabs -->
+        <nav class="tabs nutri-tabs" role="tablist" aria-label="Sections du journal nutritionnel">
+            <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="editor" id="tab-btn-editor">
+                <span aria-hidden="true">📝</span> Édition Journalière
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="history" id="tab-btn-history">
+                <span aria-hidden="true">📊</span> Historique &amp; Visuels
+            </button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="database" id="tab-btn-database">
+                <span aria-hidden="true">🍎</span> Base d'aliments <span class="tab-count" id="db-count-badge">59</span>
+            </button>
+        </nav>
+
+        <!-- Sticky Daily Macro Bar (visible in Editor tab) -->
+        <div class="sticky-macro-bar" id="sticky-macro-bar" aria-live="polite">
+            <div class="sticky-macro-inner">
+                <div class="smb-item smb-kcal">
+                    <span class="smb-label">Énergie</span>
+                    <span class="smb-val" id="smb-kcal">0 kcal</span>
+                </div>
+                <div class="smb-item smb-glu">
+                    <span class="smb-label">Glucides</span>
+                    <span class="smb-val" id="smb-glu">0.0 g</span>
+                </div>
+                <div class="smb-item smb-prot">
+                    <span class="smb-label">Protéines</span>
+                    <span class="smb-val" id="smb-prot">0.0 g</span>
+                </div>
+                <div class="smb-item smb-lip">
+                    <span class="smb-label">Lipides</span>
+                    <span class="smb-val" id="smb-lip">0.0 g</span>
+                </div>
+                <div class="smb-item smb-fib">
+                    <span class="smb-label">Fibres</span>
+                    <span class="smb-val" id="smb-fib">0.0 g</span>
+                </div>
+                <div class="smb-phase" id="smb-phase-pill" title="Phase course à pied active">
+                    🏃 Maintien
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- TAB 1 : ÉDITION JOURNALIÈRE                                  -->
+        <!-- ============================================================ -->
+        <div id="tab-editor" class="tab-content active" role="tabpanel" aria-labelledby="tab-btn-editor">
+            <!-- Date Toolbar -->
+            <div class="editor-toolbar">
+                <div class="date-nav-group">
+                    <button type="button" class="btn btn-secondary btn-sm btn-icon" id="date-prev-btn" title="Jour précédent" aria-label="Jour précédent">←</button>
+                    <div class="date-picker-container">
+                        <label for="date-selector" class="date-label">Date</label>
+                        <input type="date" id="date-selector">
+                    </div>
+                    <button type="button" class="btn btn-secondary btn-sm btn-icon" id="date-next-btn" title="Jour suivant" aria-label="Jour suivant">→</button>
+                    <button type="button" class="btn btn-ghost btn-sm" id="date-today-btn">Aujourd'hui</button>
+                </div>
+                <div class="editor-toolbar-actions">
+                    <button type="button" class="btn btn-secondary btn-sm" id="btn-export-daily">📤 Exporter ce jour (TXT)</button>
+                    <button type="button" class="btn btn-danger btn-sm" id="btn-clear-day">Réinitialiser ce jour</button>
+                </div>
+            </div>
+
+            <!-- NEW Running Charge / Affûtage / Surcharge Glucidique Card -->
+            <section class="coll-section running-section" id="coll-running">
+                <div class="coll-header" data-toggle-card="coll-running" role="button" tabindex="0" aria-expanded="true">
+                    <span class="coll-title">🏃 Objectifs Course à Pied (Charge / Affûtage)</span>
+                    <span class="coll-meta" id="running-meta"></span>
+                    <span class="coll-chevron" aria-hidden="true">▼</span>
+                </div>
+                <div class="coll-body">
+                    <div class="running-body">
+                        <!-- Phase selector pills -->
+                        <div class="running-phase-row">
+                            <span class="running-sub-label">Phase d'entraînement</span>
+                            <div class="phase-pills" id="running-phase-pills" role="group" aria-label="Phase d'entraînement">
+                                <button type="button" class="pill phase-pill" data-phase="maintien">Maintien</button>
+                                <button type="button" class="pill phase-pill" data-phase="charge">Semaine de charge</button>
+                                <button type="button" class="pill phase-pill" data-phase="affutage">Affûtage (J-14 → J-4)</button>
+                                <button type="button" class="pill phase-pill" data-phase="surcharge">Surcharge glucidique (J-3 → J-1)</button>
+                                <button type="button" class="pill phase-pill" data-phase="custom">Personnalisé</button>
+                            </div>
+                            <p class="running-phase-desc" id="running-phase-desc"></p>
+                        </div>
+
+                        <!-- Parameters Row: Ref weight + Daily Run + Custom ratios -->
+                        <div class="running-controls-grid">
+                            <div class="running-control-box">
+                                <label for="run-ref-weight" class="running-input-label">
+                                    Poids de référence (kg)
+                                    <span class="running-hint" id="run-weight-hint"></span>
+                                </label>
+                                <div class="running-input-inline">
+                                    <input type="number" id="run-ref-weight" class="input" step="0.1" min="30" max="200" placeholder="70.0">
+                                    <span class="unit-tag">kg</span>
+                                    <button type="button" class="btn btn-ghost btn-sm" id="run-sync-weight-btn" title="Synchroniser avec le dernier poids enregistré">↻ Dernier poids</button>
+                                </div>
+                            </div>
+
+                            <div class="running-control-box">
+                                <label for="run-session-km" class="running-input-label">
+                                    Séance du jour (optionnel)
+                                    <span class="running-hint" id="run-session-bonus-hint">+0 kcal · +0 g gluc.</span>
+                                </label>
+                                <div class="running-input-inline">
+                                    <input type="number" id="run-session-km" class="input" step="0.5" min="0" max="200" placeholder="0">
+                                    <span class="unit-tag">km</span>
+                                    <div class="km-quick-chips" aria-label="Distances rapides">
+                                        <button type="button" class="km-chip" data-km="0">Repos</button>
+                                        <button type="button" class="km-chip" data-km="10">10k</button>
+                                        <button type="button" class="km-chip" data-km="15">15k</button>
+                                        <button type="button" class="km-chip" data-km="20">20k</button>
+                                        <button type="button" class="km-chip" data-km="30">30k</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Custom ratios panel (shown only when phase === 'custom') -->
+                        <div class="running-custom-panel" id="running-custom-panel" hidden>
+                            <div class="custom-ratio-field">
+                                <label for="run-custom-kcal">Énergie (kcal/kg)</label>
+                                <input type="number" id="run-custom-kcal" class="input" step="1" min="15" max="80">
+                            </div>
+                            <div class="custom-ratio-field">
+                                <label for="run-custom-carbs">Glucides (g/kg)</label>
+                                <input type="number" id="run-custom-carbs" class="input" step="0.1" min="1" max="15">
+                            </div>
+                            <div class="custom-ratio-field">
+                                <label for="run-custom-prot">Protéines (g/kg)</label>
+                                <input type="number" id="run-custom-prot" class="input" step="0.1" min="0.5" max="4">
+                            </div>
+                            <div class="custom-ratio-field">
+                                <label for="run-custom-fat">Lipides (g/kg)</label>
+                                <input type="number" id="run-custom-fat" class="input" step="0.1" min="0.3" max="3">
+                            </div>
+                            <div class="custom-ratio-field">
+                                <label for="run-custom-fiber">Fibres max (g, opt.)</label>
+                                <input type="number" id="run-custom-fiber" class="input" step="1" min="0" max="100" placeholder="Aucune">
+                            </div>
+                        </div>
+
+                        <!-- Live Target Comparison Bars -->
+                        <div class="running-targets-grid" id="running-targets-grid">
+                            <!-- Rendered dynamically by nutrition.js -->
+                        </div>
+
+                        <!-- Digestive comfort alert for Surcharge glucidique -->
+                        <div class="running-digestive-alert" id="running-digestive-alert" hidden></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Collapsible Daily Dashboard (exact original ID preserved) -->
+            <section class="coll-section" id="coll-dashboard">
+                <div class="coll-header" data-toggle-card="coll-dashboard" role="button" tabindex="0" aria-expanded="true">
+                    <span class="coll-title">📊 Résumé du jour</span>
+                    <span class="coll-meta" id="dashboard-meta"></span>
+                    <span class="coll-chevron" aria-hidden="true">▼</span>
+                </div>
+                <div class="coll-body">
+                    <div class="nutri-dashboard">
+                        <div class="stat-card nutri-stat kcal">
+                            <div class="stat-label">Énergie</div>
+                            <div class="stat-value" id="total-kcal">0 kcal</div>
+                            <div class="stat-sub" id="sub-kcal"></div>
+                        </div>
+                        <div class="stat-card nutri-stat prot">
+                            <div class="stat-label">Protéines</div>
+                            <div class="stat-value" id="total-prot">0.0 g</div>
+                            <div class="stat-sub" id="sub-prot"></div>
+                        </div>
+                        <div class="stat-card nutri-stat glu">
+                            <div class="stat-label">Glucides</div>
+                            <div class="stat-value" id="total-glu">0.0 g</div>
+                            <div class="stat-sub" id="sub-glu"></div>
+                        </div>
+                        <div class="stat-card nutri-stat sucre">
+                            <div class="stat-label">dont Sucres</div>
+                            <div class="stat-value" id="total-sucre">0.0 g</div>
+                            <div class="stat-sub" id="sub-sucre"></div>
+                        </div>
+                        <div class="stat-card nutri-stat lip">
+                            <div class="stat-label">Lipides</div>
+                            <div class="stat-value" id="total-lip">0.0 g</div>
+                            <div class="stat-sub" id="sub-lip"></div>
+                        </div>
+                        <div class="stat-card nutri-stat sat">
+                            <div class="stat-label">dont Saturés</div>
+                            <div class="stat-value" id="total-sat">0.0 g</div>
+                            <div class="stat-sub" id="sub-sat"></div>
+                        </div>
+                        <div class="stat-card nutri-stat fib">
+                            <div class="stat-label">Fibres</div>
+                            <div class="stat-value" id="total-fib">0.0 g</div>
+                            <div class="stat-sub" id="sub-fib"></div>
+                        </div>
+                        <div class="stat-card nutri-stat sel">
+                            <div class="stat-label">Sel</div>
+                            <div class="stat-value" id="total-sel">0.0 g</div>
+                            <div class="stat-sub" id="sub-sel"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Collapsible Daily Weight (exact original ID preserved) -->
+            <section class="coll-section" id="coll-weight">
+                <div class="coll-header" data-toggle-card="coll-weight" role="button" tabindex="0" aria-expanded="true">
+                    <span class="coll-title">⚖️ Poids du jour</span>
+                    <span class="coll-meta" id="weight-meta"></span>
+                    <span class="coll-chevron" aria-hidden="true">▼</span>
+                </div>
+                <div class="coll-body">
+                    <div class="weight-input-row">
+                        <label for="weight-input" class="weight-label">Poids :</label>
+                        <input type="number" id="weight-input" class="input" step="0.1" min="20" max="300" placeholder="kg">
+                        <span class="unit-tag">kg</span>
+                        <button type="button" class="btn btn-primary btn-sm" id="btn-save-weight">Enregistrer</button>
+                        <button type="button" class="btn btn-danger btn-sm" id="btn-delete-weight" title="Supprimer le poids du jour" aria-label="Supprimer le poids du jour">✕</button>
+                        <span class="weight-display" id="weight-current"></span>
+                        <span class="weight-delta" id="weight-delta"></span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4 Collapsible Meal Cards -->
+            <div id="meals-container"></div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- TAB 2 : HISTORIQUE & VISUELS                                 -->
+        <!-- ============================================================ -->
+        <div id="tab-history" class="tab-content" role="tabpanel" aria-labelledby="tab-btn-history">
+            <!-- Collapsible Filters (exact original ID preserved) -->
+            <section class="coll-section" id="coll-hist-filters">
+                <div class="coll-header" data-toggle-card="coll-hist-filters" role="button" tabindex="0" aria-expanded="true">
+                    <span class="coll-title">🗓️ Période &amp; Export</span>
+                    <span class="coll-meta" id="hist-period-meta"></span>
+                    <span class="coll-chevron" aria-hidden="true">▼</span>
+                </div>
+                <div class="coll-body">
+                    <div class="history-controls">
+                        <div class="history-date-inputs">
+                            <label for="hist-date-from">Du</label>
+                            <input type="date" id="hist-date-from" class="input">
+                            <label for="hist-date-to">au</label>
+                            <input type="date" id="hist-date-to" class="input">
+                        </div>
+                        <div class="history-presets">
+                            <button type="button" class="btn btn-ghost btn-sm" data-hist-range="7">7 jours</button>
+                            <button type="button" class="btn btn-secondary btn-sm" id="btn-reset-hist-dates" data-hist-range="14">14 derniers jours</button>
+                            <button type="button" class="btn btn-ghost btn-sm" data-hist-range="30">30 jours</button>
+                            <button type="button" class="btn btn-ghost btn-sm" data-hist-range="all">Tout</button>
+                        </div>
+                        <div class="history-exports">
+                            <button type="button" class="btn btn-secondary btn-sm" id="btn-export-hist-csv">📥 Totaux (CSV)</button>
+                            <button type="button" class="btn btn-primary btn-sm" id="btn-export-hist-detail">📋 Détail complet (CSV)</button>
+                        </div>
+                    </div>
+                    <div class="history-summary-strip" id="history-summary-strip"></div>
+                </div>
+            </section>
+
+            <!-- Collapsible Chart (exact original ID preserved) -->
+            <section class="coll-section" id="coll-hist-chart">
+                <div class="coll-header" data-toggle-card="coll-hist-chart" role="button" tabindex="0" aria-expanded="true">
+                    <span class="coll-title">📈 Graphique de la période</span>
+                    <span class="coll-chevron" aria-hidden="true">▼</span>
+                </div>
+                <div class="coll-body">
+                    <div class="chart-card-inner">
+                        <div class="chart-wrapper">
+                            <canvas id="historyChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Collapsible History Table (exact original ID preserved) -->
+            <section class="coll-section" id="coll-hist-table">
+                <div class="coll-header" data-toggle-card="coll-hist-table" role="button" tabindex="0" aria-expanded="true">
+                    <span class="coll-title">📋 Historique des jours</span>
+                    <span class="coll-meta" id="hist-table-meta"></span>
+                    <span class="coll-chevron" aria-hidden="true">▼</span>
+                </div>
+                <div class="coll-body">
+                    <div class="table-responsive">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Calories</th>
+                                    <th>Protéines</th>
+                                    <th>Glucides</th>
+                                    <th>dont Sucres</th>
+                                    <th>Lipides</th>
+                                    <th>dont Saturés</th>
+                                    <th>Fibres</th>
+                                    <th>Sel</th>
+                                    <th>Poids</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="history-table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- TAB 3 : BASE D'ALIMENTS                                      -->
+        <!-- ============================================================ -->
+        <div id="tab-database" class="tab-content" role="tabpanel" aria-labelledby="tab-btn-database">
+            <div class="db-header-bar">
+                <div>
+                    <h2 class="section-title db-title">Base de données des aliments</h2>
+                    <p class="db-subtitle" id="db-filter-summary">Valeurs nutritionnelles pour 100 g</p>
+                </div>
+                <div class="db-actions">
+                    <button type="button" class="btn btn-primary btn-sm" id="btn-create-food">+ Créer un aliment</button>
+                    <button type="button" class="btn btn-secondary btn-sm" id="btn-import-csv">Importer CSV</button>
+                    <button type="button" class="btn btn-secondary btn-sm" id="btn-export-csv">Exporter CSV</button>
+                    <input type="file" id="csv-file-input" accept=".csv" hidden>
+                </div>
+            </div>
+
+            <!-- Search & Category Filter for Food DB -->
+            <div class="db-filter-bar">
+                <div class="db-search-wrap">
+                    <span class="db-search-icon" aria-hidden="true">🔍</span>
+                    <input type="search" id="db-search-input" class="input" placeholder="Rechercher un aliment (ex: avoine, saumon, pâtes...)" autocomplete="off">
+                </div>
+                <select id="db-cat-filter" class="select" aria-label="Filtrer par catégorie"></select>
+            </div>
+
+            <div class="table-card table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Aliment</th>
+                            <th>Catégorie</th>
+                            <th>Kcal</th>
+                            <th>Protéines</th>
+                            <th>Glucides (sucres)</th>
+                            <th>Lipides (sat)</th>
+                            <th>Fibres / Sel</th>
+                            <th>Portion</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="db-table-body"></tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- ============================================================ -->
+    <!-- FOOD CRUD MODAL                                              -->
+    <!-- ============================================================ -->
+    <div id="food-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+        <div class="modal-content nutri-modal">
+            <div class="modal-header">
+                <h3 id="modal-title">Ajouter un aliment (pour 100 g)</h3>
+                <button type="button" class="btn btn-ghost btn-sm btn-icon" id="btn-close-modal-x" aria-label="Fermer">✕</button>
+            </div>
+
+            <form id="food-modal-form" novalidate>
+                <div class="custom-form-grid">
+                    <div class="custom-form-group span-2">
+                        <label for="cf-name">Nom de l'aliment *</label>
+                        <input type="text" id="cf-name" class="input" placeholder="Ex: Barre protéinée" required>
+                    </div>
+                    <div class="custom-form-group" id="cf-cat-container">
+                        <label for="cf-cat">Catégorie</label>
+                        <select id="cf-cat" class="select"></select>
+                    </div>
+                    <div class="custom-form-group">
+                        <label for="cf-kcal">Calories (kcal) *</label>
+                        <input type="number" id="cf-kcal" class="input" placeholder="Ex: 350" step="1" min="0" required>
+                    </div>
+                    <div class="custom-form-group">
+                        <label for="cf-weight">Poids par défaut (g)</label>
+                        <input type="number" id="cf-weight" class="input" value="100" step="1" min="1">
+                    </div>
+                </div>
+
+                <hr class="modal-divider">
+                <h4 class="modal-sub-title">Macronutriments &amp; détails (pour 100 g)</h4>
+
+                <div class="custom-form-grid macros-grid">
+                    <div class="custom-form-group">
+                        <label for="cf-prot">Protéines (g)</label>
+                        <input type="number" id="cf-prot" class="input" value="0" step="0.1" min="0">
+                    </div>
+                    <div class="custom-form-group">
+                        <label for="cf-carbs">Glucides (g)</label>
+                        <input type="number" id="cf-carbs" class="input" value="0" step="0.1" min="0">
+                    </div>
+                    <div class="custom-form-group">
+                        <label for="cf-sucre">dont Sucres (g)</label>
+                        <input type="number" id="cf-sucre" class="input" value="0" step="0.1" min="0">
+                    </div>
+                    <div class="custom-form-group">
+                        <label for="cf-fat">Lipides (g)</label>
+                        <input type="number" id="cf-fat" class="input" value="0" step="0.1" min="0">
+                    </div>
+                    <div class="custom-form-group">
+                        <label for="cf-sat">dont Saturés (g)</label>
+                        <input type="number" id="cf-sat" class="input" value="0" step="0.1" min="0">
+                    </div>
+                    <div class="custom-form-group">
+                        <label for="cf-fibres">Fibres (g)</label>
+                        <input type="number" id="cf-fibres" class="input" value="0" step="0.1" min="0">
+                    </div>
+                    <div class="custom-form-group">
+                        <label for="cf-sel">Sel (g)</label>
+                        <input type="number" id="cf-sel" class="input" value="0" step="0.01" min="0">
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="submit" class="btn btn-primary" id="btn-save-food">Enregistrer</button>
+                    <button type="button" class="btn btn-secondary" id="btn-cancel-modal">Annuler</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="nutri-toasts" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <div id="site-footer"></div>
+
+    <script type="module" src="../../assets/js/layout.js"></script>
+    <script type="module" src="./nutrition.js"></script>
+</body>
+
+</html>

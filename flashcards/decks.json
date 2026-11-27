@@ -1,5 +1,15 @@
 [
   {
+    "id": "identites_analyse_vectorielle",
+    "title": "Identités Remarquables : Analyse Vectorielle",
+    "description": "Opérateurs différentiels (grad, div, rot, laplacien), compositions du 2nd ordre, règles de Leibniz sur les produits, théorèmes intégraux (Green, Stokes, Ostrogradski) et noyaux de Green.",
+    "icon": "🧭",
+    "category": "Mathématiques & Physique",
+    "cardCount": 24,
+    "page": "flashcards/viewer.html?deck=identites_analyse_vectorielle",
+    "dataFile": "flashcards/data/identites_analyse_vectorielle.json"
+  },
+  {
     "id": "electromagnetisme_bobine",
     "title": "Électromagnétisme de la Bobine",
     "description": "Maxwell, potentiels retardés, jauge de Lorenz, équation d'onde, équation de Helmholtz, milieux conducteurs et approximation quasi-statique (ARQM).",
@@ -15,7 +25,7 @@
     "description": "Travail, forces conservatives/non conservatives, couplage de Lorentz, densité d'énergie des champs E et B, et théorème de Poynting (local & intégral).",
     "icon": "⚡",
     "category": "Physique & Énergie",
-    "cardCount": 24,
+    "cardCount": 25,
     "page": "flashcards/viewer.html?deck=energie_meca_vers_em",
     "dataFile": "flashcards/data/energie_meca_vers_em.json"
   }

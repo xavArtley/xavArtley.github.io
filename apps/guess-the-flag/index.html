@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Devinez le Drapeau — Xavier Artusi</title>
+  <meta name="description" content="Jeu adaptatif de reconnaissance de drapeaux du monde avec tolérance orthographique Jaro-Winkler (FR/EN) et suivi de progression.">
+  <script>(function(){var t=localStorage.getItem('site_theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);})();</script>
+  <link rel="stylesheet" href="../../assets/css/tokens.css">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-root="../.." data-page="flag">
+  <div id="site-header"></div>
+
+  <main class="page-main container flag-app">
+    <header class="app-hero">
+      <div class="app-hero-text">
+        <span class="app-eyebrow">Mini-jeu · Géographie adaptative</span>
+        <h1>Devinez le Drapeau</h1>
+        <p class="app-subtitle">Identifiez le pays en français ou en anglais. L'algorithme adaptatif vous propose plus souvent les drapeaux que vous hésitez à reconnaître.</p>
+      </div>
+      <div class="view-tabs" role="tablist" aria-label="Vues du jeu">
+        <button id="tab-play" class="view-tab active" role="tab" aria-selected="true" aria-controls="panel-play" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>
+          Jouer
+        </button>
+        <button id="tab-stats" class="view-tab" role="tab" aria-selected="false" aria-controls="panel-stats" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          Statistiques &amp; Progression
+        </button>
+      </div>
+    </header>
+
+    <!-- Session KPI Bar -->
+    <section class="stats-ribbon" aria-label="Statistiques de session">
+      <div class="kpi-pill">
+        <span class="kpi-label">Score</span>
+        <strong class="kpi-value" id="score">0</strong>
+      </div>
+      <div class="kpi-pill" id="streak-pill">
+        <span class="kpi-label">Série en cours</span>
+        <strong class="kpi-value" id="streak">0</strong>
+      </div>
+      <div class="kpi-pill">
+        <span class="kpi-label">Vues totales</span>
+        <strong class="kpi-value" id="view-count">0</strong>
+      </div>
+      <div class="kpi-pill">
+        <span class="kpi-label">Difficulté moy.</span>
+        <strong class="kpi-value" id="avg-difficulty">1.00</strong>
+      </div>
+    </section>
+
+    <!-- PLAY PANEL -->
+    <section id="panel-play" class="tab-panel active" role="tabpanel" aria-labelledby="tab-play">
+      <!-- Mode selector -->
+      <div class="mode-bar">
+        <div class="mode-pills" role="group" aria-label="Mode de tirage">
+          <button class="mode-pill active" data-mode="adaptive" type="button">
+            Adaptatif <span class="mode-count" id="count-adaptive">—</span>
+          </button>
+          <button class="mode-pill" data-mode="hard" type="button">
+            Difficiles (&gt; 1.5) <span class="mode-count" id="count-hard">0</span>
+          </button>
+          <button class="mode-pill" data-mode="unseen" type="button">
+            Jamais vus <span class="mode-count" id="count-unseen">—</span>
+          </button>
+        </div>
+        <span class="api-source-badge" id="api-source-badge" hidden></span>
+      </div>
+
+      <!-- Main Game Card -->
+      <div class="game-card">
+        <!-- Loading / Error / Empty Pool States -->
+        <div id="state-loading" class="state-box">
+          <div class="flag-skeleton" aria-hidden="true"></div>
+          <p class="state-text">Chargement des drapeaux du monde…</p>
+        </div>
+
+        <div id="state-error" class="state-box" hidden>
+          <p class="state-title">Impossible de charger les pays</p>
+          <p class="state-text" id="error-detail">Vérifiez votre connexion internet et réessayez.</p>
+          <button id="retry-load" class="btn-primary" type="button">Réessayer</button>
+        </div>
+
+        <div id="state-empty-pool" class="state-box" hidden>
+          <p class="state-title" id="empty-pool-title">Aucun pays dans ce filtre</p>
+          <p class="state-text" id="empty-pool-text"></p>
+          <button id="switch-adaptive" class="btn-primary" type="button">Revenir au mode Adaptatif</button>
+        </div>
+
+        <!-- Active Play Area -->
+        <div id="play-stage" hidden>
+          <div class="flag-stage">
+            <div class="flag-frame" id="flag-frame">
+              <div class="flag-loader" id="flag-loader" aria-hidden="true"></div>
+              <img id="flag-image" src="" alt="Drapeau à deviner" decoding="async">
+            </div>
+          </div>
+
+          <form id="guess-form" class="guess-form" autocomplete="off">
+            <label for="guess-input" class="sr-only">Nom du pays (français ou anglais)</label>
+            <div class="input-row">
+              <input
+                type="text"
+                id="guess-input"
+                placeholder="Nom du pays (français ou anglais)…"
+                autocomplete="off"
+                autocorrect="off"
+                autocapitalize="off"
+                spellcheck="false"
+              >
+              <button id="submit-guess" class="btn-primary" type="submit">Valider</button>
+            </div>
+            <div class="secondary-actions">
+              <button id="skip-guess" class="btn-ghost" type="button">Passer / Révéler</button>
+              <span class="kbd-hint">Appuyez sur <kbd>Entrée</kbd> pour valider puis passer au suivant</span>
+            </div>
+          </form>
+
+          <div id="feedback-banner" class="feedback-banner" role="status" aria-live="polite" hidden>
+            <div class="feedback-main">
+              <div class="feedback-header">
+                <span class="feedback-status-icon" id="feedback-icon" aria-hidden="true"></span>
+                <strong class="feedback-country" id="feedback-country"></strong>
+                <span class="similarity-badge" id="similarity-badge"></span>
+              </div>
+              <p class="feedback-sub" id="feedback-sub"></p>
+            </div>
+            <button id="next-question" class="btn-primary btn-next" type="button">
+              Suivant <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS PANEL -->
+    <section id="panel-stats" class="tab-panel" role="tabpanel" aria-labelledby="tab-stats" hidden>
+      <div class="stats-overview-grid">
+        <div class="stat-card">
+          <span class="stat-card-label">Pays découverts</span>
+          <strong class="stat-card-value" id="stat-discovered">0 / 0</strong>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="progress-discovered" style="width: 0%"></div>
+          </div>
+          <span class="stat-card-meta" id="stat-discovered-pct">0 %</span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-card-label">Maîtrise globale</span>
+          <strong class="stat-card-value" id="stat-mastery">0 %</strong>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill progress-fill-success" id="progress-mastery" style="width: 0%"></div>
+          </div>
+          <span class="stat-card-meta" id="stat-mastered-count">0 pays maîtrisés</span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-card-label">Précision globale</span>
+          <strong class="stat-card-value" id="stat-accuracy">—</strong>
+          <span class="stat-card-meta" id="stat-correct-views">0 bonnes réponses / 0 vues</span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-card-label">Drapeaux difficiles</span>
+          <strong class="stat-card-value" id="stat-hard-count">0</strong>
+          <span class="stat-card-meta">Difficulté &gt; 1.5</span>
+        </div>
+      </div>
+
+      <div class="hardest-card">
+        <div class="hardest-header">
+          <div>
+            <h2>Drapeaux les plus difficiles</h2>
+            <p class="section-desc">Classés par difficulté décroissante puis par taux de réussite.</p>
+          </div>
+          <div class="hardest-filter-pills">
+            <button class="mini-pill active" data-list-filter="hard" type="button">À réviser</button>
+            <button class="mini-pill" data-list-filter="seen" type="button">Tous les vus</button>
+          </div>
+        </div>
+
+        <div id="hardest-empty" class="empty-table-state" hidden>
+          Aucun drapeau difficile enregistré pour le moment. Jouez quelques tours pour voir apparaître vos axes de progression !
+        </div>
+
+        <div class="table-scroll" id="hardest-table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Drapeau</th>
+                <th>Pays</th>
+                <th class="num">Vues</th>
+                <th class="num">Précision</th>
+                <th class="num">Difficulté</th>
+              </tr>
+            </thead>
+            <tbody id="hardest-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="danger-zone">
+        <div>
+          <h3>Réinitialiser la progression</h3>
+          <p>Efface votre historique local (<code>flagGameData</code>) et remet toutes les difficultés à 1.0.</p>
+        </div>
+        <div class="reset-controls">
+          <button id="reset-trigger" class="btn-danger-outline" type="button">Réinitialiser la progression</button>
+          <div id="reset-confirm-bar" class="confirm-bar" hidden>
+            <span>Confirmer la suppression ?</span>
+            <button id="reset-confirm" class="btn-danger" type="button">Oui, réinitialiser</button>
+            <button id="reset-cancel" class="btn-ghost" type="button">Annuler</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="jaro-winkler.js"></script>
+  <script src="game.js"></script>
+  <script type="module" src="../../assets/js/layout.js"></script>
+</body>
+</html>

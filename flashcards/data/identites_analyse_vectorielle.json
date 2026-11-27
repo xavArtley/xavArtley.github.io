@@ -1,0 +1,194 @@
+[
+    {
+        "id": 1,
+        "cat": "operateurs_base",
+        "tag": "Opérateurs d'Ordre 1",
+        "question": "Quelle est la définition en coordonnées cartésiennes et l'interprétation géométrique du gradient $\\nabla f$ d'un champ scalaire $f(x, y, z)$ ?",
+        "indice": "Vecteur colonne des dérivées partielles premières pointant vers la variation maximale.",
+        "reponse": "$$\\nabla f = \\mathrm{grad}\\, f = \\begin{pmatrix} \\frac{\\partial f}{\\partial x} \\\\ \\frac{\\partial f}{\\partial y} \\\\ \\frac{\\partial f}{\\partial z} \\end{pmatrix} = \\frac{\\partial f}{\\partial x} \\mathbf{u}_x + \\frac{\\partial f}{\\partial y} \\mathbf{u}_y + \\frac{\\partial f}{\\partial z} \\mathbf{u}_z$$<span class='text-xs text-slate-600 block mt-1'>Le vecteur $\\nabla f$ est orthogonal aux surfaces iso-valeurs ($f = \\text{cste}$) et pointe dans la direction de plus forte croissance de $f$. Sa différentielle vérifie $\\mathrm{d}f = \\nabla f \\cdot \\mathrm{d}\\mathbf{r}$.</span>"
+    },
+    {
+        "id": 2,
+        "cat": "operateurs_base",
+        "tag": "Opérateurs d'Ordre 1",
+        "question": "Quelle est l'expression cartésienne et la signification physique de la divergence $\\nabla \\cdot \\mathbf{A}$ d'un champ vectoriel $\\mathbf{A}$ ?",
+        "indice": "Produit scalaire formel de l'opérateur $\\nabla$ avec le vecteur $\\mathbf{A}$ donnant un scalaire.",
+        "reponse": "$$\\nabla \\cdot \\mathbf{A} = \\mathrm{div}\\, \\mathbf{A} = \\frac{\\partial A_x}{\\partial x} + \\frac{\\partial A_y}{\\partial y} + \\frac{\\partial A_z}{\\partial z}$$<span class='text-xs text-slate-600 block mt-1'>Mesure le taux de flux sortant par unité de volume autour d'un point (présence de sources si $\\nabla \\cdot \\mathbf{A} > 0$ ou de puits si $\\nabla \\cdot \\mathbf{A} < 0$). Si $\\nabla \\cdot \\mathbf{A} = 0$, le champ est dit solénoïdal (à flux conservatif, comme $\\mathbf{B}$).</span>"
+    },
+    {
+        "id": 3,
+        "cat": "operateurs_base",
+        "tag": "Opérateurs d'Ordre 1",
+        "question": "Quelle est l'expression cartésienne du rotationnel $\\nabla \\times \\mathbf{A}$ d'un champ vectoriel $\\mathbf{A}$ ?",
+        "indice": "Produit vectoriel formel $\\nabla \\times \\mathbf{A}$ obtenu par permutation circulaire des indices $(x, y, z)$.",
+        "reponse": "$$\\nabla \\times \\mathbf{A} = \\mathrm{rot}\\, \\mathbf{A} = \\begin{pmatrix} \\frac{\\partial A_z}{\\partial y} - \\frac{\\partial A_y}{\\partial z} \\\\ \\frac{\\partial A_x}{\\partial z} - \\frac{\\partial A_z}{\\partial x} \\\\ \\frac{\\partial A_y}{\\partial x} - \\frac{\\partial A_x}{\\partial y} \\end{pmatrix}$$<span class='text-xs text-slate-600 block mt-1'>Mesure la tendance locale du champ vectoriel à tourbillonner autour d'un point. Si $\\nabla \\times \\mathbf{A} = \\mathbf{0}$, le champ est dit irrotationnel.</span>"
+    },
+    {
+        "id": 4,
+        "cat": "operateurs_base",
+        "tag": "Opérateurs d'Ordre 1",
+        "question": "Qu'est-ce que l'opérateur de dérivée directionnelle (ou d'advection) $(\\mathbf{A} \\cdot \\nabla)$ appliqué à un champ scalaire $f$ ou vectoriel $\\mathbf{B}$ ?",
+        "indice": "Opérateur différentiel scalaire $A_x \\partial_x + A_y \\partial_y + A_z \\partial_z$.",
+        "reponse": "$$(\\mathbf{A} \\cdot \\nabla) f = A_x \\frac{\\partial f}{\\partial x} + A_y \\frac{\\partial f}{\\partial y} + A_z \\frac{\\partial f}{\\partial z}$$<span class='text-xs text-slate-600 block mt-1'>Appliqué à un vecteur $\\mathbf{B}$, il agit sur chaque composante en coordonnées cartésiennes : $[(\\mathbf{A} \\cdot \\nabla)\\mathbf{B}]_x = (\\mathbf{A} \\cdot \\nabla) B_x$. Attention : en coordonnées cylindriques ou sphériques, il faut aussi dériver les vecteurs de base !</span>"
+    },
+    {
+        "id": 5,
+        "cat": "second_ordre",
+        "tag": "Identités du 2nd Ordre",
+        "question": "Que vaut le rotationnel d'un gradient $\\nabla \\times (\\nabla f)$ et quelle en est la conséquence physique fondamentale ?",
+        "indice": "Annulation des dérivées croisées par le théorème de Schwarz ($\\partial_x \\partial_y f = \\partial_y \\partial_x f$).",
+        "reponse": "$$\\nabla \\times (\\nabla f) = \\mathbf{0} \\quad (\\text{pour tout champ } f \\text{ de classe } \\mathcal{C}^2)$$<span class='text-xs text-slate-600 block mt-1'>Réciproquement, sur un domaine simplement connexe, tout champ irrotationnel ($\\nabla \\times \\mathbf{E} = \\mathbf{0}$) dérive d'un potentiel scalaire ($\\mathbf{E} = -\\nabla V$) et sa circulation sur une boucle fermée est nulle.</span>"
+    },
+    {
+        "id": 6,
+        "cat": "second_ordre",
+        "tag": "Identités du 2nd Ordre",
+        "question": "Que vaut la divergence d'un rotationnel $\\nabla \\cdot (\\nabla \\times \\mathbf{A})$ et quelle en est l'application directe en électromagnétisme ?",
+        "indice": "Combinaison des trois dérivées partielles secondes croisées selon $x, y, z$.",
+        "reponse": "$$\\nabla \\cdot (\\nabla \\times \\mathbf{A}) = 0 \\quad (\\text{pour tout champ } \\mathbf{A} \\text{ de classe } \\mathcal{C}^2)$$<span class='text-xs text-slate-600 block mt-1'>Garantit que l'équation de Maxwell-Thomson $\\nabla \\cdot \\mathbf{B} = 0$ est automatiquement satisfaite dès que l'on pose $\\mathbf{B} = \\nabla \\times \\mathbf{A}$, et implique la conservation du courant $\\nabla \\cdot \\mathbf{J} = 0$ en prenant la divergence de Maxwell-Ampère en ARQS.</span>"
+    },
+    {
+        "id": 7,
+        "cat": "second_ordre",
+        "tag": "Identités du 2nd Ordre",
+        "question": "Comment est défini le laplacien scalaire $\\Delta f$ (ou $\\nabla^2 f$) et quelle est son expression en coordonnées cartésiennes ?",
+        "indice": "Divergence du gradient d'un champ scalaire.",
+        "reponse": "$$\\Delta f = \\nabla^2 f = \\nabla \\cdot (\\nabla f) = \\frac{\\partial^2 f}{\\partial x^2} + \\frac{\\partial^2 f}{\\partial y^2} + \\frac{\\partial^2 f}{\\partial z^2}$$<span class='text-xs text-slate-600 block mt-1'>Mesure l'écart entre la valeur de $f$ en un point et sa moyenne sur une petite sphère environnante. Intervient dans les équations de Laplace ($\\Delta V = 0$), de Poisson et de Helmholtz ($\\Delta f + k^2 f = 0$).</span>"
+    },
+    {
+        "id": 8,
+        "cat": "second_ordre",
+        "tag": "Identités du 2nd Ordre",
+        "question": "Quelle est l'identité remarquable du double rotationnel $\\nabla \\times (\\nabla \\times \\mathbf{A})$ ?",
+        "indice": "Relie le double rotationnel, le gradient de la divergence et le laplacien vectoriel.",
+        "reponse": "$$\\nabla \\times (\\nabla \\times \\mathbf{A}) = \\nabla(\\nabla \\cdot \\mathbf{A}) - \\Delta \\mathbf{A}$$<span class='text-xs text-slate-600 block mt-1'>Moyen mnémotechnique : règle du double produit vectoriel « BAC - CAB » appliquée formellement à $\\nabla \\times (\\nabla \\times \\mathbf{A}) = \\nabla(\\nabla \\cdot \\mathbf{A}) - (\\nabla \\cdot \\nabla)\\mathbf{A}$.</span>"
+    },
+    {
+        "id": 9,
+        "cat": "second_ordre",
+        "tag": "Identités du 2nd Ordre",
+        "question": "Quel est le piège majeur concernant le laplacien vectoriel $\\Delta \\mathbf{A}$ en coordonnées cylindriques $(\\rho, \\theta, z)$ ou sphériques ?",
+        "indice": "Dérivation des vecteurs de la base locale mobile ($\\mathbf{u}_\\rho, \\mathbf{u}_\\theta$).",
+        "reponse": "En coordonnées curvilignes, la composante de $\\Delta \\mathbf{A}$ <strong>n'est pas égale</strong> au laplacien scalaire de la composante !<br>• Exemple pour un champ azimutal $\\mathbf{A} = A_\\theta(\\rho, z) \\mathbf{u}_\\theta$ (modèle de Dodd & Deeds) :$$(\\Delta \\mathbf{A})_\\theta = \\Delta(A_\\theta) - \\frac{A_\\theta}{\\rho^2} = \\frac{\\partial^2 A_\\theta}{\\partial \\rho^2} + \\frac{1}{\\rho}\\frac{\\partial A_\\theta}{\\partial \\rho} - \\frac{A_\\theta}{\\rho^2} + \\frac{\\partial^2 A_\\theta}{\\partial z^2}$$<span class='text-xs text-slate-600 block mt-1'>Le terme $-A_\\theta / \\rho^2$ fait apparaître les fonctions de Bessel d'ordre 1 ($J_1$) au lieu de $J_0$.</span>"
+    },
+    {
+        "id": 10,
+        "cat": "produits_leibniz",
+        "tag": "Règles des Produits (Leibniz)",
+        "question": "Quelles sont les formules du gradient $\\nabla(fg)$ et du laplacien $\\Delta(fg)$ du produit de deux champs scalaires $f$ et $g$ ?",
+        "indice": "Règle de dérivation d'un produit appliquée une fois (gradient) puis deux fois (laplacien).",
+        "reponse": "$$\\nabla(fg) = f \\nabla g + g \\nabla f$$$$\\Delta(fg) = f \\Delta g + g \\Delta f + 2 (\\nabla f \\cdot \\nabla g)$$<span class='text-xs text-slate-600 block mt-1'>La seconde formule s'obtient immédiatement en prenant la divergence de la première : $\\nabla \\cdot (f \\nabla g + g \\nabla f)$.</span>"
+    },
+    {
+        "id": 11,
+        "cat": "produits_leibniz",
+        "tag": "Règles des Produits (Leibniz)",
+        "question": "Quelle est l'identité de la divergence d'un champ vectoriel multiplié par un champ scalaire : $\\nabla \\cdot (f \\mathbf{A})$ ?",
+        "indice": "Somme d'un terme où $\\nabla$ dérive $\\mathbf{A}$ et d'un terme où $\\nabla$ dérive $f$.",
+        "reponse": "$$\\nabla \\cdot (f \\mathbf{A}) = f (\\nabla \\cdot \\mathbf{A}) + (\\nabla f) \\cdot \\mathbf{A}$$<span class='text-xs text-slate-600 block mt-1'><strong>Application clé en CND :</strong> La conservation du courant $\\nabla \\cdot (\\sigma \\mathbf{E}) = 0$ dans un milieu de conductivité variable donne $\\sigma (\\nabla \\cdot \\mathbf{E}) + (\\nabla \\sigma) \\cdot \\mathbf{E} = 0$, expliquant l'accumulation de charges ($\\nabla \\cdot \\mathbf{E} \\neq 0$) sur les lèvres d'une fissure où $\\nabla \\sigma \\cdot \\mathbf{E} \\neq 0$.</span>"
+    },
+    {
+        "id": 12,
+        "cat": "produits_leibniz",
+        "tag": "Règles des Produits (Leibniz)",
+        "question": "Quelle est l'identité du rotationnel d'un champ vectoriel multiplié par un champ scalaire : $\\nabla \\times (f \\mathbf{A})$ ?",
+        "indice": "Règle de Leibniz en respectant l'antisymétrie du produit vectoriel.",
+        "reponse": "$$\\nabla \\times (f \\mathbf{A}) = f (\\nabla \\times \\mathbf{A}) + (\\nabla f) \\times \\mathbf{A} = f (\\nabla \\times \\mathbf{A}) - \\mathbf{A} \\times (\\nabla f)$$<span class='text-xs text-slate-600 block mt-1'>Permet notamment de dériver les équations de Maxwell dans les milieux hétérogènes où la perméabilité magnétique $\\mu(\\mathbf{r})$ varie spatialement : $\\nabla \\times (\\mu^{-1} \\mathbf{B})$.</span>"
+    },
+    {
+        "id": 13,
+        "cat": "produits_leibniz",
+        "tag": "Règles des Produits (Leibniz)",
+        "question": "Quelle est l'identité remarquable de la divergence d'un produit vectoriel : $\\nabla \\cdot (\\mathbf{A} \\times \\mathbf{B})$ ?",
+        "indice": "Différence de deux produits mixtes faisant intervenir les rotationnels de $\\mathbf{A}$ et de $\\mathbf{B}$.",
+        "reponse": "$$\\nabla \\cdot (\\mathbf{A} \\times \\mathbf{B}) = \\mathbf{B} \\cdot (\\nabla \\times \\mathbf{A}) - \\mathbf{A} \\cdot (\\nabla \\times \\mathbf{B})$$<span class='text-xs text-slate-600 block mt-1'><strong>Identité fondamentale de l'électromagnétisme :</strong> C'est la brique de base pour démontrer le théorème de Poynting ($\\nabla \\cdot (\\mathbf{E} \\times \\mathbf{H})$), le lemme de réciprocité de Lorentz et le théorème d'Auld en CND !</span>"
+    },
+    {
+        "id": 14,
+        "cat": "produits_leibniz",
+        "tag": "Règles des Produits (Leibniz)",
+        "question": "Quelle est l'identité du rotationnel d'un produit vectoriel : $\\nabla \\times (\\mathbf{A} \\times \\mathbf{B})$ ?",
+        "indice": "Développement en 4 termes : 2 termes de divergence et 2 termes de dérivée directionnelle.",
+        "reponse": "$$\\nabla \\times (\\mathbf{A} \\times \\mathbf{B}) = \\mathbf{A}(\\nabla \\cdot \\mathbf{B}) - \\mathbf{B}(\\nabla \\cdot \\mathbf{A}) + (\\mathbf{B} \\cdot \\nabla)\\mathbf{A} - (\\mathbf{A} \\cdot \\nabla)\\mathbf{B}$$<span class='text-xs text-slate-600 block mt-1'>Très utilisée en magnétohydrodynamique (MHD) pour l'induction magnétique $\\nabla \\times (\\mathbf{v} \\times \\mathbf{B})$ dans un conducteur en mouvement à la vitesse $\\mathbf{v}$.</span>"
+    },
+    {
+        "id": 15,
+        "cat": "produits_leibniz",
+        "tag": "Règles des Produits (Leibniz)",
+        "question": "Quelle est l'expression du gradient d'un produit scalaire $\\nabla(\\mathbf{A} \\cdot \\mathbf{B})$ et son cas particulier pour $\\mathbf{A} = \\mathbf{B}$ ?",
+        "indice": "Formule à 4 termes combinant dérivées directionnelles et produits vectoriels avec le rotationnel.",
+        "reponse": "$$\\nabla(\\mathbf{A} \\cdot \\mathbf{B}) = (\\mathbf{A} \\cdot \\nabla)\\mathbf{B} + (\\mathbf{B} \\cdot \\nabla)\\mathbf{A} + \\mathbf{A} \\times (\\nabla \\times \\mathbf{B}) + \\mathbf{B} \\times (\\nabla \\times \\mathbf{A})$$$$\\frac{1}{2}\\nabla(\\|\\mathbf{A}\\|^2) = (\\mathbf{A} \\cdot \\nabla)\\mathbf{A} + \\mathbf{A} \\times (\\nabla \\times \\mathbf{A})$$<span class='text-xs text-slate-600 block mt-1'>Le cas particulier $\\mathbf{A} = \\mathbf{B}$ (identité de Lamb) permet de décomposer la pression magnétique et la tension des lignes de champ dans la force de Laplace $\\mathbf{J} \\times \\mathbf{B}$.</span>"
+    },
+    {
+        "id": 16,
+        "cat": "theoremes_integraux",
+        "tag": "Théorèmes Intégraux & Green",
+        "question": "Quel est le théorème de la divergence (Green-Ostrogradski) et ses deux corollaires pour le gradient et le rotationnel ?",
+        "indice": "Transforme une intégrale triple sur un volume $\\Omega$ en une intégrale double sur sa frontière fermée $\\partial \\Omega$ de normale sortante $\\mathbf{n}$.",
+        "reponse": "$$\\iiint_\\Omega (\\nabla \\cdot \\mathbf{A}) \\, \\mathrm{d}V = \\oiint_{\\partial \\Omega} \\mathbf{A} \\cdot \\mathbf{n} \\, \\mathrm{d}S$$$$\\iiint_\\Omega (\\nabla f) \\, \\mathrm{d}V = \\oiint_{\\partial \\Omega} f \\mathbf{n} \\, \\mathrm{d}S, \\quad \\iiint_\\Omega (\\nabla \\times \\mathbf{A}) \\, \\mathrm{d}V = \\oiint_{\\partial \\Omega} (\\mathbf{n} \\times \\mathbf{A}) \\, \\mathrm{d}S$$<span class='text-xs text-slate-600 block mt-1'>Le corollaire sur le gradient ($\\iiint \\nabla f \\, \\mathrm{d}V = \\oiint f \\mathbf{n} \\, \\mathrm{d}S$) est utilisé pour ramener l'intégrale 3D singulière du tenseur de Green dyadique sur les 6 faces d'un voxel !</span>"
+    },
+    {
+        "id": 17,
+        "cat": "theoremes_integraux",
+        "tag": "Théorèmes Intégraux & Green",
+        "question": "Quel est le théorème du rotationnel (théorème de Stokes-Ampère) sur une surface ouverte $\\Sigma$ s'appuyant sur un contour fermé $\\Gamma = \\partial \\Sigma$ ?",
+        "indice": "Relie le flux du rotationnel à travers $\\Sigma$ à la circulation du champ le long du bord $\\Gamma$.",
+        "reponse": "$$\\iint_\\Sigma (\\nabla \\times \\mathbf{A}) \\cdot \\mathbf{n} \\, \\mathrm{d}S = \\oint_{\\partial \\Sigma} \\mathbf{A} \\cdot \\mathrm{d}\\mathbf{l}$$<span class='text-xs text-slate-600 block mt-1'>L'orientation de la normale $\\mathbf{n}$ et le sens de parcours du contour $\\partial \\Sigma$ sont liés par la règle du tire-bouchon (main droite). Si la surface est fermée ($\\partial \\Sigma = \\emptyset$), le flux du rotationnel est nul.</span>"
+    },
+    {
+        "id": 18,
+        "cat": "theoremes_integraux",
+        "tag": "Théorèmes Intégraux & Green",
+        "question": "Quelles sont la première et la deuxième identité de Green scalaires (intégration par parties du laplacien) ?",
+        "indice": "Obtenues en appliquant le théorème d'Ostrogradski au vecteur $\\mathbf{A} = f \\nabla g$.",
+        "reponse": "• <strong>1re identité :</strong> $$\\iiint_\\Omega \\left( f \\Delta g + \\nabla f \\cdot \\nabla g \\right) \\mathrm{d}V = \\oiint_{\\partial \\Omega} f \\frac{\\partial g}{\\partial n} \\, \\mathrm{d}S$$• <strong>2e identité :</strong> $$\\iiint_\\Omega \\left( f \\Delta g - g \\Delta f \\right) \\mathrm{d}V = \\oiint_{\\partial \\Omega} \\left( f \\frac{\\partial g}{\\partial n} - g \\frac{\\partial f}{\\partial n} \\right) \\mathrm{d}S$$<span class='text-xs text-slate-600 block mt-1'>La 1re identité donne la formulation variationnelle (FEM) de l'équation de Poisson ; la 2e donne la représentation intégrale de frontière (BEM) avec la fonction de Green.</span>"
+    },
+    {
+        "id": 19,
+        "cat": "theoremes_integraux",
+        "tag": "Théorèmes Intégraux & Green",
+        "question": "Quelles sont les deux identités de Green vectorielles pour l'opérateur $\\nabla \\times (\\nabla \\times \\cdot)$ ?",
+        "indice": "Obtenues en intégrant $\\nabla \\cdot [\\mathbf{A} \\times (\\nabla \\times \\mathbf{B})]$ sur le volume $\\Omega$.",
+        "reponse": "• <strong>1re identité (Forme faible FEM Nédélec) :</strong>$$\\iiint_\\Omega \\left[ (\\nabla \\times \\mathbf{A}) \\cdot (\\nabla \\times \\mathbf{B}) - \\mathbf{A} \\cdot (\\nabla \\times \\nabla \\times \\mathbf{B}) \\right] \\mathrm{d}V = \\oiint_{\\partial \\Omega} (\\mathbf{A} \\times (\\nabla \\times \\mathbf{B})) \\cdot \\mathbf{n} \\, \\mathrm{d}S$$• <strong>2e identité (Stratton-Chu / Réciprocité) :</strong>$$\\iiint_\\Omega \\left[ \\mathbf{B} \\cdot (\\nabla \\times \\nabla \\times \\mathbf{A}) - \\mathbf{A} \\cdot (\\nabla \\times \\nabla \\times \\mathbf{B}) \\right] \\mathrm{d}V = \\oiint_{\\partial \\Omega} \\left[ \\mathbf{A} \\times (\\nabla \\times \\mathbf{B}) - \\mathbf{B} \\times (\\nabla \\times \\mathbf{A}) \\right] \\cdot \\mathbf{n} \\, \\mathrm{d}S$$"
+    },
+    {
+        "id": 20,
+        "cat": "green_cnd",
+        "tag": "Identités sur $R$ & Noyaux de Green",
+        "question": "Soit $\\mathbf{R} = \\mathbf{r} - \\mathbf{r}'$ et $R = \\|\\mathbf{r} - \\mathbf{r}'\\|$. Que valent $\\nabla R$, $\\nabla \\cdot \\mathbf{R}$ et $\\nabla \\times \\mathbf{R}$ par rapport aux coordonnées d'observation $\\mathbf{r}$ ?",
+        "indice": "Dérivation de la norme euclidienne $R = \\sqrt{(x-x')^2 + (y-y')^2 + (z-z')^2}$.",
+        "reponse": "$$\\nabla R = \\frac{\\mathbf{R}}{R} = \\mathbf{u}_R, \\quad \\nabla \\cdot \\mathbf{R} = 3, \\quad \\nabla \\times \\mathbf{R} = \\mathbf{0}$$<span class='text-xs text-slate-600 block mt-1'>Par symétrie entre le point d'observation $\\mathbf{r}$ et le point source $\\mathbf{r}'$, toute dérivation par rapport aux coordonnées sources change simplement de signe : $\\nabla' f(R) = -\\nabla f(R)$.</span>"
+    },
+    {
+        "id": 21,
+        "cat": "green_cnd",
+        "tag": "Identités sur $R$ & Noyaux de Green",
+        "question": "Que valent le gradient $\\nabla\\left(\\frac{1}{R}\\right)$ et le laplacien $\\Delta\\left(\\frac{1}{R}\\right)$ du potentiel coulombien en 3D (avec $R = \\|\\mathbf{r} - \\mathbf{r}'\\|$) ?",
+        "indice": "Le laplacien est nul partout pour $R > 0$, mais singulier en $R = 0$ (distribution de Dirac).",
+        "reponse": "$$\\nabla\\left(\\frac{1}{R}\\right) = -\\frac{\\mathbf{R}}{R^3} = -\\frac{\\mathbf{u}_R}{R^2}, \\quad \\Delta\\left(\\frac{1}{R}\\right) = -4\\pi \\, \\delta(\\mathbf{r} - \\mathbf{r}')$$<span class='text-xs text-slate-600 block mt-1'>C'est la raison pour laquelle la fonction de Green statique de l'opérateur $-\\Delta$ dans $\\mathbb{R}^3$ s'écrit $G_0(\\mathbf{r}, \\mathbf{r}') = \\frac{1}{4\\pi \\|\\mathbf{r} - \\mathbf{r}'\\|}$.</span>"
+    },
+    {
+        "id": 22,
+        "cat": "green_cnd",
+        "tag": "Identités sur $R$ & Noyaux de Green",
+        "question": "Quelle équation aux dérivées partielles vérifie la fonction de Green scalaire amortie $g(\\mathbf{r}, \\mathbf{r}') = \\frac{e^{-jkR}}{4\\pi R}$ et que vaut sa dérivée radiale ?",
+        "indice": "Équation de Helmholtz avec source ponctuelle de Dirac en $\\mathbf{r}'$.",
+        "reponse": "$$(\\Delta + k^2) g(\\mathbf{r}, \\mathbf{r}') = -\\delta(\\mathbf{r} - \\mathbf{r}')$$$$\\nabla g(\\mathbf{r}, \\mathbf{r}') = -\\frac{1 + jkR}{4\\pi R^3} e^{-jkR} \\mathbf{R}$$<span class='text-xs text-slate-600 block mt-1'>En CND-CF dans un métal de conductivité $\\sigma_0$ (convention $e^{+j\\omega t}$), on a $k^2 = -j\\omega\\mu\\sigma_0$ et $jk = \\gamma = \\frac{1+j}{\\delta}$.</span>"
+    },
+    {
+        "id": 23,
+        "cat": "green_cnd",
+        "tag": "Identités sur $R$ & Noyaux de Green",
+        "question": "Comment la relation du double rotationnel permet-elle de transformer l'EDP de Maxwell $\\nabla \\times (\\nabla \\times \\mathbf{E}_s) - k^2 \\mathbf{E}_s = -j\\omega\\mu \\mathbf{J}_d$ en une équation de Helmholtz avec le terme $\\nabla(\\nabla \\cdot \\mathbf{J}_d)$ ?",
+        "indice": "Prendre la divergence de l'EDP pour exprimer $\\nabla \\cdot \\mathbf{E}_s$ en fonction de $\\nabla \\cdot \\mathbf{J}_d$.",
+        "reponse": "1. Divergence de l'EDP (car $\\nabla \\cdot (\\nabla \\times \\dots) = 0$) : $$-k^2 (\\nabla \\cdot \\mathbf{E}_s) = -j\\omega\\mu (\\nabla \\cdot \\mathbf{J}_d) \\implies \\nabla \\cdot \\mathbf{E}_s = -\\frac{1}{\\sigma_0}(\\nabla \\cdot \\mathbf{J}_d)$$2. Injection dans $\\nabla \\times (\\nabla \\times \\mathbf{E}_s) = \\nabla(\\nabla \\cdot \\mathbf{E}_s) - \\Delta \\mathbf{E}_s$ :$$(\\Delta + k^2)\\mathbf{E}_s = j\\omega\\mu \\left[ \\mathbf{J}_d + \\frac{1}{k^2} \\nabla(\\nabla \\cdot \\mathbf{J}_d) \\right]$$<span class='text-xs text-slate-600 block mt-1'>Explique l'origine de l'opérateur dyadique $\\left(\\overline{\\overline{\\mathbf{I}}} + \\frac{1}{k^2}\\nabla\\nabla^T\\right)g$ dans les codes VIM !</span>"
+    },
+    {
+        "id": 24,
+        "cat": "green_cnd",
+        "tag": "Identités sur $R$ & Noyaux de Green",
+        "question": "Quelle est l'expression de la hessienne $\\nabla \\nabla^T g(\\mathbf{r}, \\mathbf{r}')$ (dérivées secondes $\\frac{\\partial^2 g}{\\partial x_p \\partial x_q}$) et quelle singularité fait-elle apparaître lorsque $R \\to 0$ ?",
+        "indice": "Développement de $\\frac{\\partial}{\\partial x_p}\\left(\\frac{\\partial g}{\\partial x_q}\\right)$ faisant apparaître un terme en $1/R^3$ et un terme en $x_p x_q / R^5$.",
+        "reponse": "$$\\frac{\\partial^2 g}{\\partial x_p \\partial x_q} = \\frac{e^{-jkR}}{4\\pi R^3} \\left[ \\left(3 + 3jkR - k^2 R^2\\right) \\frac{R_p R_q}{R^2} - (1 + jkR)\\delta_{pq} \\right] - \\frac{1}{3}\\delta_{pq}\\delta(\\mathbf{r}-\\mathbf{r}')$$<span class='text-xs text-slate-600 block mt-1'>Lorsque $R \\to 0$, le terme électrostatique diverge en $\\mathcal{O}(1/R^3)$ (singularité hypersingulière de Yaghjian), ce qui impose d'utiliser le théorème de la divergence pour intégrer analytiquement sur la surface du voxel.</span>"
+    }
+]

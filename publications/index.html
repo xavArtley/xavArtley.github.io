@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Publications — Xavier Artusi | CEA-List</title>
+  <meta name="description" content="Publications scientifiques vérifiées de Xavier Artusi (2009–2023) : revues, conférences, thèse de doctorat et logiciel open source HoloViz Panel, avec liens DOI, HAL, PDF et export BibTeX." />
+
+  <script>
+    (function () {
+      var t = localStorage.getItem('site_theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+
+  <link rel="stylesheet" href="../assets/css/tokens.css" />
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+  <link rel="stylesheet" href="./publications.css" />
+</head>
+<body data-root=".." data-page="publications">
+  <div id="site-header"></div>
+
+  <main class="page-main container">
+    <div class="pub-header-row">
+      <div>
+        <span class="section-kicker">Corpus académique vérifié · 2009–2023</span>
+        <h1 class="page-title" style="margin-bottom: 0.35rem;">Publications</h1>
+        <p class="page-subtitle">
+          20 publications scientifiques (6 articles de revues, 13 actes de conférences, 1 thèse de doctorat) et 1 citation logicielle Zenodo.
+        </p>
+      </div>
+      <div class="pub-header-actions">
+        <a class="btn btn-primary" href="../about/publications.bib" download="xavier_artusi_publications.bib">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+          Télécharger .bib
+        </a>
+      </div>
+    </div>
+
+    <!-- Bibliometrics Strip -->
+    <section class="pub-metrics" aria-label="Indicateurs bibliométriques et profils">
+      <div class="stat-card">
+        <div class="stat-value">20</div>
+        <div class="stat-label">Travaux académiques</div>
+        <span class="text-subtle" style="font-size: 0.76rem;">6 revues · 13 conférences · 1 thèse</span>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">183</div>
+        <div class="stat-label">Citations · h-index 8</div>
+        <a class="pub-metric-link" href="https://openalex.org/A5023583524" target="_blank" rel="noopener noreferrer">OpenAlex (i10 = 6) ↗</a>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">157</div>
+        <div class="stat-label">Citations · h-index 8</div>
+        <a class="pub-metric-link" href="https://www.semanticscholar.org/author/2677349" target="_blank" rel="noopener noreferrer">Semantic Scholar ↗</a>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">HAL</div>
+        <div class="stat-label">Archive ouverte CEA / CNRS</div>
+        <a class="pub-metric-link" href="https://hal.science/search/index/?q=authLastName_s:Artusi+AND+authFirstName_s:Xavier" target="_blank" rel="noopener noreferrer">Voir sur HAL ↗</a>
+      </div>
+    </section>
+
+    <!-- Search & Filters -->
+    <section class="pub-controls" aria-label="Filtres de recherche">
+      <div class="pub-search-row">
+        <div class="pub-search-wrap">
+          <svg class="pub-search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <label class="sr-only" for="pub-search">Rechercher une publication</label>
+          <input
+            id="pub-search"
+            class="input pub-search-input"
+            type="search"
+            placeholder="Rechercher par titre, co-auteur, revue, thème ou DOI..."
+            autocomplete="off"
+          />
+        </div>
+        <div>
+          <label class="sr-only" for="pub-year-select">Filtrer par année</label>
+          <select id="pub-year-select" class="select">
+            <option value="all">Toutes les années</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="pub-filter-row">
+        <div class="pub-pills" role="group" aria-label="Filtrer par type de publication">
+          <button type="button" class="pill active" data-type-pill="all" aria-pressed="true">
+            Tous <span class="pub-count-pill"></span>
+          </button>
+          <button type="button" class="pill" data-type-pill="article" aria-pressed="false">
+            Revues <span class="pub-count-pill"></span>
+          </button>
+          <button type="button" class="pill" data-type-pill="inproceedings" aria-pressed="false">
+            Conférences <span class="pub-count-pill"></span>
+          </button>
+          <button type="button" class="pill" data-type-pill="phdthesis" aria-pressed="false">
+            Thèse <span class="pub-count-pill"></span>
+          </button>
+          <button type="button" class="pill" data-type-pill="software" aria-pressed="false">
+            Logiciel <span class="pub-count-pill"></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="pub-topic-row" id="pub-topics-list" aria-label="Filtrer par thématique"></div>
+    </section>
+
+    <div class="pub-results-summary">
+      <span id="pub-results-count">Chargement des publications…</span>
+      <button type="button" id="pub-reset-btn" class="btn btn-ghost btn-sm hidden">Réinitialiser les filtres</button>
+    </div>
+
+    <!-- Publications List -->
+    <div id="pub-list-root" aria-live="polite"></div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="module" src="../assets/js/layout.js"></script>
+  <script type="module" src="./publications.js"></script>
+</body>
+</html>

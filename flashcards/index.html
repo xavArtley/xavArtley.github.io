@@ -3,251 +3,102 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Flashcards & Fiches de Révision - Xavier Artusi</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
-  <style>
-    :root {
-      --primary:       #4f46e5;
-      --primary-hover: #4338ca;
-      --primary-light: #eef2ff;
-      --text:          #1e293b;
-      --text-muted:    #64748b;
-      --border:        #e2e8f0;
-      --card-bg:       #ffffff;
-      --bg:            #f8fafc;
-      --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      padding: 0;
-      font-family: var(--font);
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-    }
-
-    .header-section {
-      background: linear-gradient(135deg, #ffffff 0%, #f0f4ff 100%);
-      border-bottom: 1px solid var(--border);
-      padding: 40px 24px 36px;
-      text-align: center;
-    }
-
-    .header-icon {
-      width: 56px;
-      height: 56px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, var(--primary), #818cf8);
-      color: white;
-      font-size: 26px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 16px;
-      box-shadow: 0 8px 20px rgba(79,70,229,0.22);
-    }
-
-    h1 {
-      margin: 0 0 8px;
-      font-size: clamp(24px, 4vw, 32px);
-      font-weight: 800;
-      letter-spacing: -0.5px;
-      color: var(--text);
-    }
-
-    .header-desc {
-      font-size: 15px;
-      color: var(--text-muted);
-      max-width: 540px;
-      margin: 0 auto;
-      line-height: 1.5;
-    }
-
-    .main {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 40px 24px 60px;
-    }
-
-    .section-title {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-      margin: 0 0 16px;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 20px;
-    }
-
-    .deck-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 24px 22px;
-      text-decoration: none;
-      color: var(--text);
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      position: relative;
-      overflow: hidden;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s;
-    }
-
-    .deck-card::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 3px;
-      background: linear-gradient(90deg, var(--primary), #818cf8);
-      opacity: 0;
-      transition: opacity 0.2s;
-    }
-
-    .deck-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 10px 25px rgba(79,70,229,0.12);
-      border-color: rgba(79,70,229,0.3);
-    }
-
-    .deck-card:hover::before { opacity: 1; }
-
-    .deck-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .deck-icon {
-      font-size: 32px;
-      line-height: 1;
-    }
-
-    .deck-badge {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--primary-light);
-      color: var(--primary);
-      border: 1px solid rgba(79,70,229,0.15);
-    }
-
-    .deck-name {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--text);
-      margin: 0;
-    }
-
-    .deck-desc {
-      font-size: 13px;
-      color: var(--text-muted);
-      line-height: 1.5;
-      margin: 0;
-      flex: 1;
-    }
-
-    .deck-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: 8px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
-      font-size: 12px;
-    }
-
-    .deck-meta {
-      color: var(--text-muted);
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .deck-cta {
-      color: var(--primary);
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .deck-card:hover .deck-cta {
-      text-decoration: underline;
-    }
-  </style>
+  <title>Flashcards &amp; Fiches de Révision — Xavier Artusi</title>
+  <meta name="description" content="Jeux de flashcards interactives avec formules mathématiques LaTeX, suivi de maîtrise et mémorisation active en physique, électromagnétisme, analyse vectorielle et CND." />
+  <script>(function(){var t=localStorage.getItem('site_theme')||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',t);})();</script>
+  <link rel="stylesheet" href="../assets/css/tokens.css" />
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+  <link rel="stylesheet" href="flashcards.css" />
 </head>
-<body>
+<body data-root=".." data-page="flashcards">
+  <div id="site-header"></div>
 
-  <header class="header-section">
-    <div class="header-icon">🗂️</div>
-    <h1>Flashcards & Révisions</h1>
-    <p class="header-desc">
-      Jeux de fiches interactives avec formules mathématiques en LaTeX, auto-évaluation et mémorisation active.
-    </p>
-  </header>
+  <main class="page-main container fc-page" id="fc-hub">
+    <!-- Hero + Global Mastery Summary -->
+    <section class="fc-hub-hero" aria-label="Présentation et progression globale">
+      <div class="fc-hub-intro">
+        <span class="fc-eyebrow">
+          <svg class="fc-icon fc-icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M12 4v16"/><path d="M2 10h20"/></svg>
+          Mémorisation active &amp; LaTeX
+        </span>
+        <h1 class="fc-hub-title">Flashcards &amp; Révisions</h1>
+        <p class="fc-hub-desc">
+          Séries de fiches interactives avec rendu mathématique MathJax, filtrage par thème ou statut, indices progressifs et sauvegarde automatique de votre progression dans le navigateur.
+        </p>
+      </div>
 
-  <main class="main">
-    <p class="section-title">Séries disponibles</p>
-    <div class="grid" id="decks-grid">
-      <!-- Les decks seront chargés dynamiquement depuis decks.json -->
-    </div>
+      <aside class="fc-summary-card" aria-label="Résumé global de progression">
+        <div class="fc-summary-top">
+          <span class="fc-summary-label">Progression globale</span>
+          <div class="fc-summary-pct">
+            <span id="global-mastery-pct">0 %</span><span>maîtrisées</span>
+          </div>
+        </div>
+
+        <div class="fc-progress-track fc-progress-track--lg" role="progressbar" aria-label="Progression globale des flashcards" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="global-progress-bar">
+          <div class="fc-progress-seg fc-progress-seg--mastered" id="global-seg-mastered" style="width: 0%"></div>
+          <div class="fc-progress-seg fc-progress-seg--review" id="global-seg-review" style="width: 0%"></div>
+        </div>
+
+        <div class="fc-summary-stats">
+          <div class="fc-stat-box">
+            <span class="fc-stat-value"><span class="fc-dot fc-dot--mastered"></span><span id="global-count-mastered">0</span></span>
+            <span class="fc-stat-caption">Maîtrisées</span>
+          </div>
+          <div class="fc-stat-box">
+            <span class="fc-stat-value"><span class="fc-dot fc-dot--review"></span><span id="global-count-review">0</span></span>
+            <span class="fc-stat-caption">À revoir</span>
+          </div>
+          <div class="fc-stat-box">
+            <span class="fc-stat-value"><span class="fc-dot fc-dot--remaining"></span><span id="global-count-remaining">0</span></span>
+            <span class="fc-stat-caption">Restantes</span>
+          </div>
+        </div>
+
+        <div class="fc-summary-foot">
+          <span id="global-decks-meta">Chargement des séries…</span>
+          <span>Stockage local conservé</span>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Active Decks (decks.json) -->
+    <section class="fc-section" aria-labelledby="active-decks-heading">
+      <div class="fc-section-header">
+        <h2 class="fc-section-title" id="active-decks-heading">
+          Séries actives
+          <span class="fc-section-pill" id="active-decks-pill">—</span>
+        </h2>
+      </div>
+      <div class="fc-decks-grid" id="decks-grid">
+        <div class="fc-state-box">Chargement des séries de flashcards…</div>
+      </div>
+    </section>
+
+    <!-- Staging Decks (en_attente.json) -->
+    <section class="fc-section" id="staging-section" hidden aria-labelledby="staging-decks-heading">
+      <details class="fc-staging-details" open>
+        <summary class="fc-staging-summary">
+          <div class="fc-staging-summary-left">
+            <h2 class="fc-section-title" id="staging-decks-heading">
+              Decks en préparation
+              <span class="fc-badge fc-badge--staging" id="staging-decks-pill">—</span>
+            </h2>
+          </div>
+          <svg class="fc-staging-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <p class="fc-staging-note">
+          Ces séries sont en cours de relecture et d'enrichissement, mais toutes leurs cartes sont déjà entièrement fonctionnelles et révisables dès maintenant.
+        </p>
+        <div class="fc-decks-grid" id="staging-decks-grid"></div>
+      </details>
+    </section>
   </main>
 
-  <script>
-    // Chargement dynamique depuis decks.json
-    async function loadDecks() {
-      try {
-        const response = await fetch('decks.json');
-        if (!response.ok) return;
-        const decks = await response.json();
-        const grid = document.getElementById('decks-grid');
-        if (!grid || !decks || !decks.length) return;
+  <div id="site-footer"></div>
 
-        grid.innerHTML = decks.map(d => `
-          <div class="deck-card" onclick="openDeck('${d.page}')">
-            <div class="deck-header">
-              <span class="deck-icon">${d.icon || '📚'}</span>
-              <span class="deck-badge">${d.cardCount} Cartes</span>
-            </div>
-            <h2 class="deck-name">${d.title}</h2>
-            <p class="deck-desc">${d.description}</p>
-            <div class="deck-footer">
-              <span class="deck-meta">${d.category || 'Flashcards'}</span>
-              <span class="deck-cta">Démarrer →</span>
-            </div>
-          </div>
-        `).join('');
-      } catch (err) {
-        // En cas de restriction CORS (ex: ouverture directe en file://), le contenu HTML fallback reste affiché
-        console.warn('decks.json non accessible via fetch, utilisation du fallback statique HTML.', err);
-      }
-    }
-
-    function openDeck(page) {
-      if (window.parent && window.parent.navigateTo) {
-        window.parent.navigateTo(page);
-      } else {
-        window.location.href = page.replace('flashcards/', '');
-      }
-    }
-
-    document.addEventListener('DOMContentLoaded', loadDecks);
-  </script>
+  <script type="module" src="../assets/js/layout.js"></script>
+  <script type="module" src="flashcards.js"></script>
 </body>
 </html>

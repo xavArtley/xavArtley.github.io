@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CV — Xavier Artusi | Ingénieur-Chercheur CEA-List</title>
+  <meta name="description" content="Curriculum Vitae de Xavier Artusi, Ingénieur-Chercheur au CEA-List (LSME / DISC) : contrôle non destructif, IA, thermographie IR inverse, quantification d'incertitudes et open source." />
+
+  <script>
+    (function () {
+      var t = localStorage.getItem('site_theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+
+  <link rel="stylesheet" href="../assets/css/tokens.css" />
+  <link rel="stylesheet" href="../assets/css/base.css" />
+  <link rel="stylesheet" href="../assets/css/components.css" />
+  <link rel="stylesheet" href="./cv.css" />
+</head>
+<body data-root=".." data-page="cv">
+  <div id="site-header"></div>
+
+  <main class="page-main container">
+    <div class="cv-toolbar no-print">
+      <div>
+        <span class="section-kicker">Parcours &amp; Compétences</span>
+        <h1 class="page-title" style="margin-bottom: 0;">Curriculum Vitae</h1>
+      </div>
+      <div style="display: flex; gap: 0.6rem; flex-wrap: wrap;">
+        <a class="btn btn-secondary" href="../publications/index.html">Publications (20)</a>
+        <button type="button" class="btn btn-primary" onclick="window.print()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+          Imprimer / PDF
+        </button>
+      </div>
+    </div>
+
+    <article class="cv-sheet">
+      <!-- Header Banner -->
+      <header class="cv-banner">
+        <div class="cv-banner-identity">
+          <h2 class="cv-identity-name">Xavier Artusi</h2>
+          <p class="cv-identity-role">Ingénieur-Chercheur — Traitement du Signal, IA &amp; Simulation Scientifique</p>
+          <p class="cv-identity-affil">
+            CEA-List · Laboratoire de Simulation et Modélisation Électromagnétique (LSME) / Département Imagerie Simulation pour le Contrôle (DISC) · Université Paris-Saclay, Gif-sur-Yvette, France
+          </p>
+        </div>
+        <div class="cv-contact-row">
+          <a class="cv-contact-item" href="mailto:xavier.artusi@cea.fr">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            xavier.artusi@cea.fr
+          </a>
+          <a class="cv-contact-item" href="https://github.com/xavArtley" target="_blank" rel="noopener noreferrer">
+            github.com/xavArtley
+          </a>
+          <a class="cv-contact-item" href="https://xavartley.github.io/" target="_blank" rel="noopener noreferrer">
+            xavartley.github.io
+          </a>
+          <a class="cv-contact-item" href="https://hal.science/search/index/?q=authLastName_s:Artusi+AND+authFirstName_s:Xavier" target="_blank" rel="noopener noreferrer">
+            HAL
+          </a>
+        </div>
+      </header>
+
+      <div class="cv-body">
+        <!-- Main Column -->
+        <div class="cv-main-col">
+          <!-- Expériences professionnelles -->
+          <section class="cv-section" aria-labelledby="exp-title">
+            <h3 class="cv-section-heading" id="exp-title">Expériences professionnelles</h3>
+
+            <div class="cv-entry">
+              <div class="cv-date">
+                2014 — Présent
+                <span class="cv-date-sub">CEA-List · Saclay</span>
+              </div>
+              <div>
+                <div class="cv-entry-org">
+                  <a href="https://www.cea.fr/" target="_blank" rel="noopener noreferrer">Commissariat à l'énergie atomique et aux énergies alternatives (CEA-List)</a>
+                </div>
+                <div class="cv-entry-role">
+                  Ingénieur-Chercheur — LSME / DISC (Contrôle Non Destructif, IA &amp; Simulation)
+                </div>
+                <ul class="cv-bullets">
+                  <li>
+                    <strong>CIVA DS (Data Science) &amp; IA pour le CND :</strong> conception assistée par simulation de pipelines d'apprentissage automatique et profond (SVM, corrélation, réseaux de neurones) combinant données simulées et expérimentales ultrasonores FMC-TFM pour la classification de défauts sur soudures.
+                  </li>
+                  <li>
+                    <strong>Thermographie IR inverse &amp; Deep Learning pour la fusion nucléaire (WEST / ITER) :</strong> collaboration avec le CEA IRFM — génération de bases de données synthétiques infrarouges et méthodes inverses par Deep Learning pour l'estimation de température de surface des composants face au plasma.
+                  </li>
+                  <li>
+                    <strong>MAPOD, Métamodélisation &amp; Quantification d'incertitudes (UQ) :</strong> échantillonnage adaptatif de bases de données, métamodélisation pour simulations intensives, analyse de sensibilité globale (Sobol), inversion et évaluation de probabilité de détection assistée par modèle (ultrasons, courants de Foucault, ondes guidées SHM).
+                  </li>
+                  <li>
+                    <strong>Écosystème Python CIVA &amp; Calcul scientifique :</strong> interfaçage, développement et maintenance du module Python embarqué dans le logiciel <a href="https://www.extende.com/fr/civa-version-disponible" target="_blank" rel="noopener noreferrer">CIVA</a> ; développement d'un module Python de Matrices Hiérarchiques (&#8459;-Matrices) pour le passage à l'échelle des codes d'intégrales de surface.
+                  </li>
+                  <li>
+                    <strong>Applications industrielles &amp; Expérimentation :</strong> plug-in CIVA de simulation des courants induits dans des pieds d'aubes de turbines lors d'un contrôle par induction (SAFRAN) ; module Python de pilotage de bancs expérimentaux (acquisition de données, contrôleurs) et outils interactifs de visualisation de données.
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="cv-entry">
+              <div class="cv-date">2012 — 2014</div>
+              <div>
+                <div class="cv-entry-org">
+                  <a href="https://www.cea.fr/" target="_blank" rel="noopener noreferrer">Commissariat à l'énergie atomique et aux énergies alternatives (CEA)</a>
+                </div>
+                <div class="cv-entry-role">Post-Doctorat — Traitement du signal dans les réseaux de capteurs</div>
+                <p class="cv-entry-text">
+                  Développement d'algorithmes de détection précoce de fuites et de contaminations dans les réseaux de distribution d'eau.
+                </p>
+              </div>
+            </div>
+
+            <div class="cv-entry">
+              <div class="cv-date">
+                2008
+                <span class="cv-date-sub">6 mois</span>
+              </div>
+              <div>
+                <div class="cv-entry-org">
+                  <a href="https://www.ls2n.fr/" target="_blank" rel="noopener noreferrer">IRCCyN (aujourd'hui LS2N)</a>, Nantes
+                </div>
+                <div class="cv-entry-role">Stage de recherche (dir. Jérôme Idier &amp; Saïd Moussaoui)</div>
+                <p class="cv-entry-text">
+                  Reconstruction de spectres RMN (Résonance Magnétique Nucléaire) 2D par des méthodes de régularisation.
+                </p>
+              </div>
+            </div>
+
+            <div class="cv-entry">
+              <div class="cv-date">
+                2006
+                <span class="cv-date-sub">20 heures</span>
+              </div>
+              <div>
+                <div class="cv-entry-org">
+                  <a href="https://www.lycee-rouviere.fr/" target="_blank" rel="noopener noreferrer">Lycée Rouvière</a>, Toulon
+                </div>
+                <div class="cv-entry-role">Stage pédagogique</div>
+                <p class="cv-entry-text">
+                  Enseignement en 1<sup>re</sup> S et en BTS Systèmes Électroniques.
+                </p>
+              </div>
+            </div>
+
+            <div class="cv-entry">
+              <div class="cv-date">
+                2005
+                <span class="cv-date-sub">1 mois</span>
+              </div>
+              <div>
+                <div class="cv-entry-org">
+                  <a href="https://www.defense.gouv.fr/dga" target="_blank" rel="noopener noreferrer">DGA — Centre Technique des Systèmes Navals (CTSN)</a>, Toulon
+                </div>
+                <div class="cv-entry-role">Stage découverte de l'entreprise</div>
+                <p class="cv-entry-text">
+                  Développement d'un capteur de déplacement absolu insensible aux hautes fréquences pour mesurer le déplacement d'un sous-marin lors d'une détonation sous-marine.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Formations -->
+          <section class="cv-section" aria-labelledby="edu-title">
+            <h3 class="cv-section-heading" id="edu-title">Formations</h3>
+
+            <div class="cv-entry">
+              <div class="cv-date">2008 — 2012</div>
+              <div>
+                <div class="cv-entry-org">
+                  <a href="https://www.ec-nantes.fr/" target="_blank" rel="noopener noreferrer">École Centrale de Nantes</a> · IRCCyN
+                </div>
+                <div class="cv-entry-role">
+                  Doctorat en Informatique, Automatique, Électronique et Génie Électrique
+                </div>
+                <p class="cv-entry-text">
+                  Thèse intitulée <em>« Interface Cerveau-Ordinateur (BCI) avec adaptation automatique à l'utilisateur »</em>, dirigée par Jérôme Idier (soutenue le 15 février 2012, <a href="https://www.theses.fr/2012ECDN0018" target="_blank" rel="noopener noreferrer">NNT 2012ECDN0018</a>).
+                </p>
+                <div class="cv-tags">
+                  <span class="badge">Calcul parallèle</span>
+                  <span class="badge">Reconnaissance de formes</span>
+                  <span class="badge">Recherche &amp; entreprise</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="cv-entry">
+              <div class="cv-date">2007 — 2008</div>
+              <div>
+                <div class="cv-entry-org">
+                  <a href="https://www.ec-nantes.fr/" target="_blank" rel="noopener noreferrer">École Centrale de Nantes</a>
+                </div>
+                <div class="cv-entry-role">
+                  Master 2 — Parcours ASP (Automatique et Systèmes de Production), spécialité Traitement du Signal
+                </div>
+                <div class="cv-tags">
+                  <span class="badge">Traitement du Signal &amp; Image</span>
+                  <span class="badge">Automatique</span>
+                  <span class="badge">Robotique</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="cv-entry">
+              <div class="cv-date">2004 — 2007</div>
+              <div>
+                <div class="cv-entry-org">
+                  <a href="https://ens-paris-saclay.fr/" target="_blank" rel="noopener noreferrer">École Normale Supérieure de Cachan</a> · <a href="https://www.universite-paris-saclay.fr/" target="_blank" rel="noopener noreferrer">Université Paris-Sud 11 Orsay</a>
+                </div>
+                <div class="cv-entry-role">
+                  Élève professeur — Département EEA (admis 94<sup>e</sup> au concours, filière PT)
+                </div>
+                <ul class="cv-bullets">
+                  <li><strong>2006–2007 :</strong> Année de préparation à l'agrégation de génie électrique — <em>Admissible</em>.</li>
+                  <li><strong>2005–2006 :</strong> Master 1 IST (Information, Systèmes, Technologie) — EEA (électronique de puissance, commande numérique, transmission de l'information, informatique industrielle, signal et image).</li>
+                  <li><strong>2004–2005 :</strong> Licence 3 de génie électrique à l'ENS de Cachan.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="cv-entry">
+              <div class="cv-date">2002 — 2004</div>
+              <div>
+                <div class="cv-entry-org">
+                  <a href="https://www.lycee-rouviere.fr/" target="_blank" rel="noopener noreferrer">Lycée Rouvière</a>, Toulon
+                </div>
+                <div class="cv-entry-role">Classes Préparatoires aux Grandes Écoles — Filières PTSI / PT</div>
+              </div>
+            </div>
+
+            <div class="cv-entry">
+              <div class="cv-date">1999 — 2002</div>
+              <div>
+                <div class="cv-entry-org">Lycée du Coudon, La Garde</div>
+                <div class="cv-entry-role">Baccalauréat série S — Option SVT, spécialité Mathématiques</div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Contributions Open Source -->
+          <section class="cv-section" aria-labelledby="cv-oss-title">
+            <h3 class="cv-section-heading" id="cv-oss-title">Contributions Open Source (99 PRs mergées)</h3>
+            <div class="cv-oss-grid">
+              <div class="cv-oss-item">
+                <div class="cv-oss-item-title">
+                  <span>holoviz/panel</span>
+                  <span class="badge badge-teal">#7</span>
+                </div>
+                <div class="cv-oss-item-meta">74 PRs · Zenodo Top 6</div>
+                <p>Panneaux 3D VTK / PyVista (<code>VTKVolume</code>, <code>VTKGlyph3D</code>, <code>VTKSlicer</code>), Ace, <code>VideoStream</code>, widgets numériques.</p>
+              </div>
+              <div class="cv-oss-item">
+                <div class="cv-oss-item-title">
+                  <span>bokeh/bokeh</span>
+                  <span class="badge badge-accent">#37</span>
+                </div>
+                <div class="cv-oss-item-meta">22 PRs · Python / TS</div>
+                <p>Widget <code>NumericInput</code>, refonte <code>Spinner</code>, migration TypeScript d'extensions personnalisées, correctifs CI.</p>
+              </div>
+              <div class="cv-oss-item">
+                <div class="cv-oss-item-title">
+                  <span>Kitware/vtk-js</span>
+                  <span class="badge">3D</span>
+                </div>
+                <div class="cv-oss-item-meta">3 PRs · WebGL</div>
+                <p><code>Prop3D.setOrientation</code>, exports de classes de widgets et correction du viewport interactif.</p>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Sidebar Column -->
+        <aside class="cv-side-col" aria-label="Compétences et identifiants">
+          <div>
+            <h3 class="cv-side-heading">Identifiants académiques</h3>
+            <div class="cv-id-list">
+              <div class="cv-id-row">
+                <span class="cv-id-label">HAL</span>
+                <a class="cv-id-link" href="https://hal.science/search/index/?q=authLastName_s:Artusi+AND+authFirstName_s:Xavier" target="_blank" rel="noopener noreferrer">Artusi, Xavier ↗</a>
+              </div>
+              <div class="cv-id-row">
+                <span class="cv-id-label">OpenAlex</span>
+                <a class="cv-id-link" href="https://openalex.org/A5023583524" target="_blank" rel="noopener noreferrer">A5023583524 ↗</a>
+              </div>
+              <div class="cv-id-row">
+                <span class="cv-id-label">Semantic Scholar</span>
+                <a class="cv-id-link" href="https://www.semanticscholar.org/author/2677349" target="_blank" rel="noopener noreferrer">2677349 ↗</a>
+              </div>
+              <div class="cv-id-row">
+                <span class="cv-id-label">IdRef</span>
+                <a class="cv-id-link" href="https://www.idref.fr/186420528" target="_blank" rel="noopener noreferrer">186420528 ↗</a>
+              </div>
+              <div class="cv-id-row">
+                <span class="cv-id-label">Theses.fr</span>
+                <a class="cv-id-link" href="https://www.theses.fr/2012ECDN0018" target="_blank" rel="noopener noreferrer">2012ECDN0018 ↗</a>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="cv-side-heading">Domaines d'expertise</h3>
+            <ul class="skill-domain-list">
+              <li>Traitement du signal &amp; imagerie</li>
+              <li>Machine Learning &amp; Deep Learning</li>
+              <li>Problèmes inverses &amp; régularisation</li>
+              <li>Méthodes statistiques, UQ &amp; MAPOD</li>
+              <li>Métamodélisation &amp; simulation physique</li>
+              <li>Visualisation scientifique 2D / 3D</li>
+              <li>Développement logiciel scientifique</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="cv-side-heading">Programmation</h3>
+            <div class="skill-meter-list">
+              <div class="skill-meter-row">
+                <div class="skill-meter-head">
+                  <span>Python</span>
+                  <span class="skill-meter-level">Expert</span>
+                </div>
+                <div class="skill-bars" aria-label="5 sur 5">
+                  <span class="skill-bar-seg filled"></span>
+                  <span class="skill-bar-seg filled"></span>
+                  <span class="skill-bar-seg filled"></span>
+                  <span class="skill-bar-seg filled"></span>
+                  <span class="skill-bar-seg filled"></span>
+                </div>
+              </div>
+
+              <div class="skill-meter-row">
+                <div class="skill-meter-head">
+                  <span>MATLAB</span>
+                  <span class="skill-meter-level">Expert</span>
+                </div>
+                <div class="skill-bars" aria-label="5 sur 5">
+                  <span class="skill-bar-seg filled"></span>
+                  <span class="skill-bar-seg filled"></span>
+                  <span class="skill-bar-seg filled"></span>
+                  <span class="skill-bar-seg filled"></span>
+                  <span class="skill-bar-seg filled"></span>
+                </div>
+              </div>
+
+              <div class="skill-meter-row">
+                <div class="skill-meter-head">
+                  <span>C++</span>
+                  <span class="skill-meter-level">Avancé</span>
+                </div>
+                <div class="skill-bars" aria-label="4 sur 5">
+                  <span class="skill-bar-seg filled"></span>
+                  <span class="skill-bar-seg filled"></span>
+                  <span class="skill-bar-seg filled"></span>
+                  <span class="skill-bar-seg filled"></span>
+                  <span class="skill-bar-seg"></span>
+                </div>
+              </div>
+
+              <div class="skill-meter-row">
+                <div class="skill-meter-head">
+                  <span>Web (JS / TS / HTML / CSS)</span>
+                  <span class="skill-meter-level">Confirmé</span>
+                </div>
+                <div class="skill-bars" aria-label="3 sur 5">
+                  <span class="skill-bar-seg filled"></span>
+                  <span class="skill-bar-seg filled"></span>
+                  <span class="skill-bar-seg filled"></span>
+                  <span class="skill-bar-seg"></span>
+                  <span class="skill-bar-seg"></span>
+                </div>
+              </div>
+
+              <div class="skill-meter-row">
+                <div class="skill-meter-head">
+                  <span>Java</span>
+                  <span class="skill-meter-level">Confirmé</span>
+                </div>
+                <div class="skill-bars" aria-label="3 sur 5">
+                  <span class="skill-bar-seg filled"></span>
+                  <span class="skill-bar-seg filled"></span>
+                  <span class="skill-bar-seg filled"></span>
+                  <span class="skill-bar-seg"></span>
+                  <span class="skill-bar-seg"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="cv-tags" style="margin-top: 0.9rem;">
+              <span class="badge">Linux</span>
+              <span class="badge">Windows</span>
+              <span class="badge">Git</span>
+              <span class="badge">CIVA</span>
+              <span class="badge">VTK / PyVista</span>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="cv-side-heading">Langues</h3>
+            <div class="skill-meter-list">
+              <div class="skill-meter-row">
+                <div class="skill-meter-head">
+                  <span>Français</span>
+                  <span class="skill-meter-level">Natif</span>
+                </div>
+                <div class="skill-bars" aria-label="5 sur 5">
+                  <span class="skill-bar-seg filled"></span>
+                  <span class="skill-bar-seg filled"></span>
+                  <span class="skill-bar-seg filled"></span>
+                  <span class="skill-bar-seg filled"></span>
+                  <span class="skill-bar-seg filled"></span>
+                </div>
+              </div>
+              <div class="skill-meter-row">
+                <div class="skill-meter-head">
+                  <span>Anglais</span>
+                  <span class="skill-meter-level">Scientifique</span>
+                </div>
+                <div class="skill-bars" aria-label="3 sur 5">
+                  <span class="skill-bar-seg filled"></span>
+                  <span class="skill-bar-seg filled"></span>
+                  <span class="skill-bar-seg filled"></span>
+                  <span class="skill-bar-seg"></span>
+                  <span class="skill-bar-seg"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="cv-side-heading">Centres d'intérêt</h3>
+            <div class="cv-interests">
+              <span class="badge badge-accent">Course à pied</span>
+              <span class="badge badge-teal">Électronique</span>
+              <span class="badge">Open Source</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </article>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="module" src="../assets/js/layout.js"></script>
+</body>
+</html>

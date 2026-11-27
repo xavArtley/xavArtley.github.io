@@ -1,98 +1,452 @@
 <!DOCTYPE html>
 <html lang="fr">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-    <meta name="description" content="Site personnel de Xavier Artusi — Ingénieur-Chercheur au CEA, spécialisé en traitement du signal, apprentissage automatique et développement scientifique." />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css" />
-    <title>Xavier Artusi — Ingénieur-Chercheur</title>
-    <script src="./mylib.js"></script>
-  </head>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Xavier Artusi — Ingénieur-Chercheur | CEA-List</title>
+  <meta name="description" content="Site personnel de Xavier Artusi, Ingénieur-Chercheur au CEA-List (LSME / DISC) : contrôle non destructif, IA, problèmes inverses, open source scientifique, flashcards et applications web." />
 
-  <body>
-    <nav class="topnav" id="menu">
-      <a class="nav-brand" onclick="navigateTo('home.html')">
-        <span class="nav-avatar">XA</span>
-        Xavier Artusi
-      </a>
-      <button class="hamburger" id="hamburger-btn" onclick="toggleMobileNav()" aria-label="Menu">
-        <span></span><span></span><span></span>
-      </button>
-    </nav>
+  <!-- Anti-FOUC theme initialization -->
+  <script>
+    (function () {
+      var t = localStorage.getItem('site_theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
 
-    <div id="content"></div>
+  <!-- Legacy hash URL redirector -->
+  <script>
+    (function () {
+      var hash = (window.location.hash || '').replace(/^#\/?/, '').trim();
+      if (!hash) return;
+      var lower = hash.toLowerCase();
+      var target = null;
 
-    <script>
-      var content = document.getElementById('content');
-      var menuItems = [
-        {
-          title: 'Accueil',
-          href: '#home.html',
-        },
-        {
-          title: 'Applications',
-          subelems: [
-            {
-              title: '📅  Deviner le Jour',
-              href: '#misc/guess_the_weekday.html',
-            },
-            {
-              title: '🏳  Deviner le Drapeau',
-              href: '#misc/guess_the_flag/index.html',
-            },
-            {
-              title: '🥗  Journal Nutritionnel',
-              href: '#misc/journal_nutritionnel/index.html',
-            },
-            {
-              title: '📊  Suivi Température & Humidité',
-              href: '#misc/home_monitoring/index.html',
-            },
-          ],
-        },
-        {
-          title: 'Flashcards',
-          subelems: [
-            {
-              title: '⚡  Électromagnétisme Bobine',
-              href: '#flashcards/viewer.html?deck=electromagnetisme_bobine',
-            },
-            {
-              title: '📐  Discrétisation & Sobolev',
-              href: '#flashcards/viewer.html?deck=discretisation_sobolev_elements_finis',
-            },
-            {
-              title: '🧲  Formules Clés CND-CF',
-              href: '#flashcards/viewer.html?deck=cnd_courants_foucault_formules',
-            },
-            {
-              title: '🗂️  Toutes les Flashcards',
-              href: '#flashcards/index.html',
-            },
-          ],
-        },
-        {
-          title: 'À propos',
-          subelems: [
-            {
-              title: '📄  Curriculum Vitae',
-              href: '#about/cv_fr_restyle.html',
-            },
-            {
-              title: '📚  Publications',
-              href: '#about/publications.html',
-            },
-          ],
-        },
-      ];
-      const myMenu = new Menu(document.getElementById('menu'), menuItems);
-      // Initial load from hash or default to home
-      const hash = window.location.hash.replace('#', '');
-      navigateTo(hash || 'home.html');
-    </script>
-  </body>
+      if (lower === 'about/cv_fr_restyle.html' || lower === 'about/cv_fr.html' || lower.indexOf('about/cv_fr') === 0) {
+        target = 'cv/index.html';
+      } else if (lower === 'about/publications.html' || lower.indexOf('about/publications') === 0) {
+        target = 'publications/index.html';
+      } else if (lower.indexOf('flashcards/') === 0) {
+        target = hash;
+      } else if (lower.indexOf('misc/guess_the_flag') === 0) {
+        target = 'apps/guess-the-flag/index.html';
+      } else if (lower === 'misc/guess_the_weekday.html' || lower.indexOf('misc/guess_the_weekday') === 0) {
+        target = 'apps/guess-the-weekday/index.html';
+      } else if (lower.indexOf('misc/journal_nutritionnel') === 0) {
+        target = 'apps/nutrition/index.html';
+      } else if (lower.indexOf('misc/home_monitoring') === 0) {
+        target = 'misc/home_monitoring/index.html';
+      }
+
+      if (target) {
+        window.location.replace(target);
+      }
+    })();
+  </script>
+
+  <link rel="stylesheet" href="./assets/css/tokens.css" />
+  <link rel="stylesheet" href="./assets/css/base.css" />
+  <link rel="stylesheet" href="./assets/css/components.css" />
+  <link rel="stylesheet" href="./assets/css/home.css" />
+</head>
+<body data-root="." data-page="home">
+  <div id="site-header"></div>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-inner">
+          <div class="hero-eyebrow">
+            <span class="hero-eyebrow-dot" aria-hidden="true"></span>
+            CEA-List · Université Paris-Saclay · Gif-sur-Yvette
+          </div>
+          <h1 class="hero-title">Xavier Artusi</h1>
+          <p class="hero-role">Ingénieur-Chercheur — CEA-List (LSME / DISC)</p>
+          <p class="hero-bio">
+            Traitement du signal, intelligence artificielle, problèmes inverses et quantification d'incertitudes
+            appliqués au contrôle non destructif (CND) et à la thermographie infrarouge pour la fusion nucléaire.
+            Contributeur open source dans l'écosystème scientifique Python et WebGL.
+          </p>
+
+          <div class="hero-bar">
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="./cv/index.html">
+                Voir le CV
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+              </a>
+              <a class="btn btn-secondary" href="./publications/index.html">Publications</a>
+              <a class="btn btn-secondary" href="./flashcards/index.html">Flashcards</a>
+            </div>
+
+            <div class="hero-links" aria-label="Profils académiques et contact">
+              <a class="hero-social-link" href="https://github.com/xavArtley" target="_blank" rel="noopener noreferrer">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11.03 11.03 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.66.79.55A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                GitHub
+              </a>
+              <a class="hero-social-link" href="https://hal.science/search/index/?q=authLastName_s:Artusi+AND+authFirstName_s:Xavier" target="_blank" rel="noopener noreferrer">HAL</a>
+              <a class="hero-social-link" href="https://openalex.org/A5023583524" target="_blank" rel="noopener noreferrer">OpenAlex</a>
+              <a class="hero-social-link" href="https://www.semanticscholar.org/author/2677349" target="_blank" rel="noopener noreferrer">Semantic Scholar</a>
+              <a class="hero-social-link" href="mailto:xavier.artusi@cea.fr">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                xavier.artusi@cea.fr
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Metrics Strip -->
+        <div class="metrics-strip" aria-label="Repères clés">
+          <a class="metric-tile" href="./publications/index.html">
+            <div class="metric-tile-value">20</div>
+            <div class="metric-tile-label">Publications scientifiques</div>
+            <div class="metric-tile-sub">6 revues · 13 conférences · 1 thèse</div>
+          </a>
+          <a class="metric-tile" href="#open-source">
+            <div class="metric-tile-value">99 <span>PRs</span></div>
+            <div class="metric-tile-label">Contributions Open Source</div>
+            <div class="metric-tile-sub">Panel #7 · Bokeh #37 · VTK.js</div>
+          </a>
+          <a class="metric-tile" href="./flashcards/index.html">
+            <div class="metric-tile-value">5 <span>decks</span></div>
+            <div class="metric-tile-label">123 Flashcards scientifiques</div>
+            <div class="metric-tile-sub">Analyse vectorielle · EM · CND</div>
+          </a>
+          <a class="metric-tile" href="#applications">
+            <div class="metric-tile-value">4</div>
+            <div class="metric-tile-label">Applications web</div>
+            <div class="metric-tile-sub">Nutrition · Quiz · IoT</div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="page-main container">
+      <!-- Dynamic Flashcards Section -->
+      <section class="section" id="flashcards" aria-labelledby="flashcards-heading">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Révision interactive · LaTeX</span>
+            <h2 class="section-title" id="flashcards-heading">Flashcards scientifiques</h2>
+          </div>
+          <a class="btn btn-secondary btn-sm" href="./flashcards/index.html">
+            Voir les 5 decks (123 cartes) →
+          </a>
+        </div>
+
+        <div class="grid-3" id="home-flashcards-grid" aria-live="polite">
+          <!-- Dynamically populated from flashcards/decks.json -->
+          <a class="card-interactive deck-card" href="./flashcards/viewer.html?deck=identites_analyse_vectorielle">
+            <div>
+              <div class="deck-card-top">
+                <span class="deck-icon" aria-hidden="true">🧭</span>
+                <span class="badge badge-accent">24 cartes</span>
+              </div>
+              <h3 class="deck-card-title" style="margin-top: 0.75rem;">Identités Remarquables : Analyse Vectorielle</h3>
+              <p class="deck-card-desc">Opérateurs différentiels (grad, div, rot, laplacien), compositions du 2nd ordre, règles de Leibniz et théorèmes intégraux.</p>
+            </div>
+            <div class="deck-card-footer">
+              <span class="badge">Mathématiques &amp; Physique</span>
+              <span>Réviser →</span>
+            </div>
+          </a>
+          <a class="card-interactive deck-card" href="./flashcards/viewer.html?deck=electromagnetisme_bobine">
+            <div>
+              <div class="deck-card-top">
+                <span class="deck-icon" aria-hidden="true">⚡</span>
+                <span class="badge badge-accent">24 cartes</span>
+              </div>
+              <h3 class="deck-card-title" style="margin-top: 0.75rem;">Électromagnétisme de la Bobine</h3>
+              <p class="deck-card-desc">Maxwell, potentiels retardés, jauge de Lorenz, équation d'onde, équation de Helmholtz et approximation quasi-statique (ARQM).</p>
+            </div>
+            <div class="deck-card-footer">
+              <span class="badge">Physique &amp; Ondes</span>
+              <span>Réviser →</span>
+            </div>
+          </a>
+          <a class="card-interactive deck-card" href="./flashcards/viewer.html?deck=energie_meca_vers_em">
+            <div>
+              <div class="deck-card-top">
+                <span class="deck-icon" aria-hidden="true">⚡</span>
+                <span class="badge badge-accent">25 cartes</span>
+              </div>
+              <h3 class="deck-card-title" style="margin-top: 0.75rem;">Bilan d'Énergie : Mécanique &amp; Électromagnétisme</h3>
+              <p class="deck-card-desc">Travail, forces conservatives, couplage de Lorentz, densité d'énergie des champs E et B, et théorème de Poynting.</p>
+            </div>
+            <div class="deck-card-footer">
+              <span class="badge">Physique &amp; Énergie</span>
+              <span>Réviser →</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Applications & Outils Section -->
+      <section class="section" id="applications" aria-labelledby="apps-heading">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Outils &amp; Mini-apps</span>
+            <h2 class="section-title" id="apps-heading">Applications web</h2>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <a class="card-interactive app-card" href="./apps/nutrition/index.html">
+            <div class="app-card-head">
+              <div class="app-icon-box success" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+              </div>
+              <span class="badge badge-success">Synchronisation Cloud</span>
+            </div>
+            <div>
+              <h3>Journal Nutritionnel &amp; Running</h3>
+              <p class="app-card-desc">
+                Suivi quotidien des apports énergétiques, macronutriments et poids avec graphiques d'évolution,
+                objectifs course à pied (charge, affûtage, surcharge glucidique) et exports CSV/TXT.
+              </p>
+            </div>
+            <div class="app-card-tags">
+              <span class="badge">Firebase</span>
+              <span class="badge">Chart.js</span>
+              <span class="badge">Course à pied</span>
+            </div>
+          </a>
+
+          <a class="card-interactive app-card" href="./apps/guess-the-flag/index.html">
+            <div class="app-card-head">
+              <div class="app-icon-box" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" x2="4" y1="22" y2="15"/></svg>
+              </div>
+              <span class="badge badge-accent">Adaptatif</span>
+            </div>
+            <div>
+              <h3>Guess the Flag</h3>
+              <p class="app-card-desc">
+                Quiz adaptatif sur les drapeaux du monde avec tirage pondéré par difficulté, tolérance orthographique
+                Jaro-Winkler en français et en anglais, et statistiques de progression locales.
+              </p>
+            </div>
+            <div class="app-card-tags">
+              <span class="badge">Jaro-Winkler</span>
+              <span class="badge">FR / EN</span>
+              <span class="badge">REST Countries</span>
+            </div>
+          </a>
+
+          <a class="card-interactive app-card" href="./apps/guess-the-weekday/index.html">
+            <div class="app-card-head">
+              <div class="app-icon-box warning" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+              </div>
+              <span class="badge badge-warning">Calcul mental</span>
+            </div>
+            <div>
+              <h3>Guess the Weekday</h3>
+              <p class="app-card-desc">
+                Entraînement chronométré à la méthode Doomsday de Conway (1600–2100), modes texte et audio,
+                décomposition pas-à-pas (Conway &amp; Odd+11) et suivi des temps de réponse.
+              </p>
+            </div>
+            <div class="app-card-tags">
+              <span class="badge">Doomsday</span>
+              <span class="badge">Web Speech API</span>
+              <span class="badge">Statistiques</span>
+            </div>
+          </a>
+
+          <a class="card-interactive app-card" href="./misc/home_monitoring/index.html">
+            <div class="app-card-head">
+              <div class="app-icon-box teal" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></svg>
+              </div>
+              <span class="badge badge-teal">IoT Temps réel</span>
+            </div>
+            <div>
+              <h3>Home Monitoring</h3>
+              <p class="app-card-desc">
+                Tableau de bord domotique de suivi température et humidité (capteurs DHT22 + météo extérieure Open-Meteo),
+                vue temps réel et historique multi-échelles synchronisé.
+              </p>
+            </div>
+            <div class="app-card-tags">
+              <span class="badge">Firebase RTDB</span>
+              <span class="badge">ApexCharts</span>
+              <span class="badge">Open-Meteo</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Open Source & Research Showcase -->
+      <section class="section" id="open-source" aria-labelledby="oss-heading">
+        <div class="section-header">
+          <div>
+            <span class="section-kicker">Recherche &amp; Logiciels scientifiques</span>
+            <h2 class="section-title" id="oss-heading">Open Source &amp; Axes de Recherche</h2>
+          </div>
+          <a class="btn btn-secondary btn-sm" href="./publications/index.html">
+            Explorer les publications →
+          </a>
+        </div>
+
+        <div class="grid-3">
+          <article class="card oss-card">
+            <div class="oss-header">
+              <div class="oss-brand">
+                <span class="oss-logo-wrap">
+                  <img src="./about/panel.png" alt="Logo HoloViz Panel" />
+                </span>
+                <div>
+                  <h3>HoloViz Panel</h3>
+                  <div class="oss-stat">#7 contributeur · 74 PRs</div>
+                </div>
+              </div>
+              <span class="badge badge-teal">Zenodo</span>
+            </div>
+            <p class="oss-desc">
+              Co-auteur cité sur Zenodo (top 6). Conception des panneaux 3D VTK / PyVista (<code>VTKVolume</code>,
+              <code>VTKGlyph3D</code>, <code>VTKSlicer</code>, vues synchronisées), éditeur Ace,
+              <code>VideoStream</code> et widgets numériques.
+            </p>
+            <div class="oss-links">
+              <a href="https://github.com/holoviz/panel" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              <a href="https://doi.org/10.5281/zenodo.3706648" target="_blank" rel="noopener noreferrer">DOI Zenodo ↗</a>
+            </div>
+          </article>
+
+          <article class="card oss-card">
+            <div class="oss-header">
+              <div class="oss-brand">
+                <span class="oss-logo-wrap">
+                  <img src="./about/bokeh.png" alt="Logo Bokeh" />
+                </span>
+                <div>
+                  <h3>Bokeh</h3>
+                  <div class="oss-stat">#37 contributeur · 22 PRs</div>
+                </div>
+              </div>
+              <span class="badge badge-accent">Python / TS</span>
+            </div>
+            <p class="oss-desc">
+              Développement du widget <code>NumericInput</code>, refonte complète du widget <code>Spinner</code>,
+              migration TypeScript d'exemples d'extensions personnalisées et correctifs CI Windows.
+            </p>
+            <div class="oss-links">
+              <a href="https://github.com/bokeh/bokeh" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              <a href="https://bokeh.org/" target="_blank" rel="noopener noreferrer">bokeh.org ↗</a>
+            </div>
+          </article>
+
+          <article class="card oss-card">
+            <div class="oss-header">
+              <div class="oss-brand">
+                <span class="oss-logo-wrap">
+                  <img src="./about/vtkjs.svg" alt="Logo VTK.js" />
+                </span>
+                <div>
+                  <h3>Kitware VTK.js</h3>
+                  <div class="oss-stat">3 PRs mergées</div>
+                </div>
+              </div>
+              <span class="badge">WebGL / 3D</span>
+            </div>
+            <p class="oss-desc">
+              Contributions à la bibliothèque de visualisation scientifique 3D côté navigateur :
+              <code>Prop3D.setOrientation</code>, exports de widgets et correction du viewport du rendu interactif.
+            </p>
+            <div class="oss-links">
+              <a href="https://github.com/Kitware/vtk-js" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              <a href="https://kitware.github.io/vtk-js/" target="_blank" rel="noopener noreferrer">Documentation ↗</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="research-axes" aria-label="Principaux axes de recherche au CEA-List">
+          <div class="research-axis-card">
+            <h3>CIVA DS &amp; IA pour le CND</h3>
+            <p>
+              Conception assistée par simulation de modèles d'IA (SVM, réseaux de neurones) couplant données
+              simulées et expérimentales FMC-TFM pour la classification de défauts sur soudures.
+            </p>
+          </div>
+          <div class="research-axis-card">
+            <h3>Thermographie IR inverse (WEST / ITER)</h3>
+            <p>
+              Collaboration CEA-List / CEA IRFM : bases synthétiques infrarouges et méthodes inverses par Deep Learning
+              pour l'estimation de température de surface en tokamak.
+            </p>
+          </div>
+          <div class="research-axis-card">
+            <h3>MAPOD, Métamodèles &amp; UQ</h3>
+            <p>
+              Échantillonnage adaptatif, métamodélisation pour simulations intensives, analyse de sensibilité globale
+              (Sobol) et évaluation de fiabilité MAPOD en CND et SHM.
+            </p>
+          </div>
+        </div>
+
+        <div class="repos-strip">
+          <span class="repos-strip-title">Dépôts personnels GitHub :</span>
+          <div class="repos-list">
+            <a class="repo-chip" href="https://github.com/xavArtley/BokehParallelCoordinates" target="_blank" rel="noopener noreferrer">BokehParallelCoordinates ★8</a>
+            <a class="repo-chip" href="https://github.com/xavArtley/bokeh_cutom_ext" target="_blank" rel="noopener noreferrer">bokeh_cutom_ext ★3</a>
+            <a class="repo-chip" href="https://github.com/xavArtley/pnbk-extensions" target="_blank" rel="noopener noreferrer">pnbk-extensions</a>
+            <a class="repo-chip" href="https://github.com/xavArtley/panel_home_monitoring" target="_blank" rel="noopener noreferrer">panel_home_monitoring</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script type="module" src="./assets/js/layout.js"></script>
+  <script type="module">
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    async function loadHomeDecks() {
+      const grid = document.getElementById('home-flashcards-grid');
+      if (!grid) return;
+
+      try {
+        const res = await fetch('./flashcards/decks.json');
+        if (!res.ok) return;
+        const decks = await res.json();
+        if (!Array.isArray(decks) || decks.length === 0) return;
+
+        grid.innerHTML = decks
+          .map((deck) => {
+            const href = `./flashcards/viewer.html?deck=${encodeURIComponent(deck.id)}`;
+            return `
+              <a class="card-interactive deck-card" href="${href}">
+                <div>
+                  <div class="deck-card-top">
+                    <span class="deck-icon" aria-hidden="true">${escapeHtml(deck.icon || '📚')}</span>
+                    <span class="badge badge-accent">${Number(deck.cardCount) || 0} cartes</span>
+                  </div>
+                  <h3 class="deck-card-title" style="margin-top: 0.75rem;">${escapeHtml(deck.title)}</h3>
+                  <p class="deck-card-desc">${escapeHtml(deck.description || '')}</p>
+                </div>
+                <div class="deck-card-footer">
+                  <span class="badge">${escapeHtml(deck.category || 'Sciences')}</span>
+                  <span>Réviser →</span>
+                </div>
+              </a>
+            `;
+          })
+          .join('');
+      } catch {
+        // Keep static fallback cards when opened via file:// or offline
+      }
+    }
+
+    loadHomeDecks();
+  </script>
+</body>
 </html>
